@@ -1,0 +1,62 @@
+---
+import { Picture } from 'astro:assets';
+import Icon from './Icon.astro';
+import paisaje from '../assets/img/paisaje.webp';
+import { site, money } from '../config/site';
+---
+
+<section class="section final theme-sand" aria-labelledby="final-title">
+  <div class="container">
+    <div class="panel reveal">
+      <Picture src={paisaje} alt="" formats={['avif', 'webp']} fallbackFormat="webp" widths={[557]} sizes="100vw" loading="lazy" class="bg" />
+      <div class="content">
+        <p class="kicker">Siguiente paso</p>
+        <h2 id="final-title">Hoy no necesitas leer toda la Biblia.</h2>
+        <p class="lead">Solo necesitas saber dónde estás y cuál es el siguiente paso.</p>
+        <a class="btn btn-primary btn-lg" href="#oferta">Empezar mi Ruta 21 <Icon name="arrow" /></a>
+        <p class="meta">Desde {money(site.prices.esencial)} · Pago único · Garantía de {site.guaranteeDays} días</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .panel {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    border-radius: clamp(24px, 3vw, 40px);
+    padding: clamp(3rem, 2rem + 6vw, 7rem) clamp(1.5rem, 1rem + 4vw, 5rem);
+    text-align: center;
+    color: var(--parch-100);
+    background: var(--forest-900);
+    box-shadow: var(--shadow-lg);
+  }
+  .panel :global(.bg) {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: cover;
+    filter: blur(2px) saturate(1.1);
+    scale: 1.05;
+    opacity: 0.85;
+  }
+  .panel::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background:
+      radial-gradient(70% 80% at 50% 45%, rgb(7 25 22 / 0.55), rgb(7 25 22 / 0.9) 90%),
+      linear-gradient(180deg, rgb(7 25 22 / 0.15), rgb(7 25 22 / 0.7));
+  }
+  .content { display: grid; justify-items: center; }
+  .kicker { color: var(--gold-300); }
+  h2 { font-size: var(--step-5); max-inline-size: 14ch; line-height: 1.02; letter-spacing: -0.025em; }
+  .lead { color: rgb(246 236 216 / 0.85); margin-inline: auto; }
+  .btn { margin-top: 2.25rem; }
+  .meta { margin-top: 1rem; font-size: var(--step--1); color: rgb(246 236 216 / 0.7); }
+  @media (max-width: 520px) { .btn { inline-size: 100%; } }
+</style>

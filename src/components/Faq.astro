@@ -1,0 +1,86 @@
+---
+import Icon from './Icon.astro';
+import { faqs } from '../data/content';
+import { site } from '../config/site';
+
+const items = faqs(site.guaranteeDays, site.supportEmail);
+const mailHref = /^\[.+\]$/.test(site.supportEmail) ? undefined : `mailto:${site.supportEmail}`;
+---
+
+<section class="section faq" id="faq" aria-labelledby="faq-title">
+  <div class="container grid">
+    <div class="head reveal">
+      <p class="kicker">Dudas frecuentes</p>
+      <h2 class="h-section" id="faq-title">Preguntas <em>frecuentes.</em></h2>
+      <div class="support card">
+        <span class="support-icon"><Icon name="mail" /></span>
+        <div>
+          <p class="support-title">¿Otra duda?</p>
+          <p>Escríbenos a {mailHref ? <a href={mailHref}>{site.supportEmail}</a> : <strong>{site.supportEmail}</strong>}. Respondemos en español.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="list">
+      {items.map((f, i) => (
+        <details name="faq" open={i === 0}>
+          <summary>
+            <span>{f.q}</span>
+            <span class="toggle" aria-hidden="true"><Icon name="plus" /></span>
+          </summary>
+          <div class="answer"><p>{f.a}</p></div>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .faq { background: var(--parch-100); }
+  .grid { display: grid; gap: 2.5rem; }
+  .support { display: flex; gap: 1rem; align-items: flex-start; margin-top: 2rem; padding: 1.25rem 1.4rem; max-inline-size: 26rem; }
+  .support-icon { display: grid; place-items: center; inline-size: 2.6rem; block-size: 2.6rem; border-radius: 12px; background: var(--forest-800); color: var(--gold-300); flex: none; }
+  .support-icon :global(svg) { inline-size: 1.2rem; block-size: 1.2rem; }
+  .support-title { font: 600 1.1rem/1.2 var(--font-serif); margin-bottom: 0.2rem; }
+  .support p { font-size: 0.92rem; color: var(--ink-2); overflow-wrap: anywhere; }
+  .support a { color: var(--terra-600); font-weight: 600; }
+
+  .list { display: grid; gap: 0.6rem; }
+  details {
+    border-radius: var(--r-md);
+    background: var(--surface);
+    border: 1px solid var(--line);
+    transition: box-shadow 0.3s, border-color 0.3s;
+  }
+  details[open] { box-shadow: var(--shadow-sm); border-color: #d8c6a2; }
+  summary {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1.25rem;
+    padding: 1.15rem 1.25rem;
+    cursor: pointer;
+    list-style: none;
+    font-weight: 600;
+    font-size: 1.02rem;
+    line-height: 1.4;
+  }
+  summary::-webkit-details-marker { display: none; }
+  .toggle { display: grid; place-items: center; inline-size: 2rem; block-size: 2rem; border-radius: 50%; background: var(--parch-200); color: var(--terra-600); flex: none; transition: rotate 0.35s var(--ease-out), background-color 0.3s, color 0.3s; }
+  .toggle :global(svg) { inline-size: 1rem; block-size: 1rem; stroke-width: 2.5; }
+  details[open] .toggle { rotate: 45deg; background: var(--forest-800); color: var(--gold-300); }
+  .answer { padding: 0 1.25rem 1.25rem; color: var(--ink-2); overflow-wrap: anywhere; }
+
+  /* Abertura suave (Chrome 131+); os demais navegadores abrem sem animação */
+  details::details-content {
+    block-size: 0;
+    overflow: clip;
+    transition: block-size 0.4s var(--ease-out), content-visibility 0.4s allow-discrete;
+  }
+  details[open]::details-content { block-size: auto; }
+
+  @media (min-width: 900px) {
+    .grid { grid-template-columns: 0.8fr 1.2fr; gap: 4rem; align-items: start; }
+    .head { position: sticky; top: calc(var(--header-h) + 2rem); }
+  }
+</style>

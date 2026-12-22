@@ -1,0 +1,263 @@
+@layer reset, tokens, base, components, utilities;
+
+/* ───────────────────────── Tokens ───────────────────────── */
+@layer tokens {
+  :root {
+    /* Paleta */
+    --forest-950: #071916;
+    --forest-900: #0b2420;
+    --forest-850: #0f2d28;
+    --forest-800: #133730;
+    --forest-700: #1b4a40;
+    --forest-600: #245e51;
+    --forest-500: #2f7766;
+    --parch-50: #fffdf8;
+    --parch-100: #fbf6ec;
+    --parch-200: #f4ebd9;
+    --parch-300: #e9d8b6;
+    --terra-400: #d47c52;
+    --terra-500: #c0603a;
+    --terra-600: #a64a2a;
+    --terra-700: #8a3a20;
+    --gold-200: #f8e2ad;
+    --gold-300: #f2ca78;
+    --gold-400: #e6b15a;
+    --gold-500: #cf963a;
+
+    /* Papéis semânticos (redefinidos em .theme-dark) */
+    --bg: var(--parch-100);
+    --surface: var(--parch-50);
+    --ink: #13302a;
+    --ink-2: #435a53;
+    --ink-3: #6f817b;
+    --line: #e5d7bc;
+    --accent: var(--terra-600);
+    --accent-soft: #f7e3d4;
+    --highlight: var(--gold-500);
+
+    /* Tipografia */
+    --font-serif: 'Fraunces Variable', 'Iowan Old Style', 'Palatino Linotype', Georgia, serif;
+    --font-sans: 'Inter Variable', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    --step--1: clamp(0.82rem, 0.8rem + 0.1vw, 0.88rem);
+    --step-0: clamp(1rem, 0.97rem + 0.15vw, 1.0625rem);
+    --step-1: clamp(1.13rem, 1.06rem + 0.3vw, 1.3rem);
+    --step-2: clamp(1.3rem, 1.17rem + 0.6vw, 1.65rem);
+    --step-3: clamp(1.6rem, 1.33rem + 1.25vw, 2.3rem);
+    --step-4: clamp(2rem, 1.55rem + 2.2vw, 3.3rem);
+    --step-5: clamp(2.45rem, 1.6rem + 4vw, 4.75rem);
+
+    /* Espaço e forma */
+    --gutter: clamp(1.25rem, 0.85rem + 2vw, 2.25rem);
+    --max: 1180px;
+    --section: clamp(4.75rem, 3rem + 7vw, 8.5rem);
+    --r-sm: 10px;
+    --r-md: 16px;
+    --r-lg: 24px;
+    --r-xl: 32px;
+    --shadow-sm: 0 1px 2px rgb(19 48 42 / 0.06), 0 6px 16px -8px rgb(19 48 42 / 0.18);
+    --shadow-md: 0 2px 4px rgb(19 48 42 / 0.05), 0 22px 44px -20px rgb(19 48 42 / 0.32);
+    --shadow-lg: 0 6px 12px rgb(7 25 22 / 0.08), 0 44px 90px -34px rgb(7 25 22 / 0.6);
+
+    /* Movimento */
+    --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+    --ease-spring: cubic-bezier(0.34, 1.45, 0.64, 1);
+
+    --header-h: 68px;
+  }
+
+  .theme-dark {
+    --bg: var(--forest-900);
+    --surface: var(--forest-850);
+    --ink: #f6ecd8;
+    --ink-2: #cfc2a6;
+    --ink-3: #a99d84;
+    --line: rgb(255 246 226 / 0.12);
+    --accent: var(--gold-300);
+    --accent-soft: rgb(242 202 120 / 0.14);
+    --highlight: var(--gold-300);
+    background-color: var(--bg);
+    color: var(--ink);
+  }
+  .theme-sand {
+    --bg: var(--parch-200);
+    --surface: var(--parch-50);
+    background-color: var(--bg);
+  }
+}
+
+/* ───────────────────────── Reset ───────────────────────── */
+@layer reset {
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+  body, h1, h2, h3, h4, p, figure, blockquote, dl, dd, ul, ol { margin: 0; }
+  ul[role='list'], ol[role='list'] { list-style: none; padding: 0; }
+  img, picture, svg, video { display: block; max-width: 100%; }
+  img { height: auto; }
+  input, button, textarea, select { font: inherit; color: inherit; }
+  button { cursor: pointer; }
+}
+
+/* ───────────────────────── Base ───────────────────────── */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: calc(var(--header-h) + 12px);
+    interpolate-size: allow-keywords;
+    color-scheme: light;
+    background: var(--forest-950);
+  }
+  body {
+    min-height: 100dvh;
+    font-family: var(--font-sans);
+    font-size: var(--step-0);
+    line-height: 1.65;
+    color: var(--ink);
+    background: var(--bg);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    overflow-x: clip;
+    font-feature-settings: 'cv11', 'ss01';
+  }
+  /* Grão de papel sutil sobre toda a página */
+  body::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    pointer-events: none;
+    opacity: 0.05;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  h1, h2, h3, h4 {
+    font-family: var(--font-serif);
+    font-weight: 560;
+    line-height: 1.06;
+    letter-spacing: -0.018em;
+    text-wrap: balance;
+    font-variation-settings: 'SOFT' 50, 'WONK' 0;
+  }
+  p, li { text-wrap: pretty; }
+  a { color: inherit; }
+  strong, b { font-weight: 650; }
+  :focus-visible { outline: 3px solid var(--gold-400); outline-offset: 3px; border-radius: 6px; }
+  ::selection { background: var(--gold-300); color: var(--forest-900); }
+}
+
+/* ───────────────────────── Components ───────────────────────── */
+@layer components {
+  .container { width: min(100% - 2 * var(--gutter), var(--max)); margin-inline: auto; }
+  .section { padding-block: var(--section); position: relative; isolation: isolate; }
+
+  .kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.7rem;
+    font: 650 var(--step--1) / 1 var(--font-sans);
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 1.1rem;
+  }
+  .kicker::before { content: ''; inline-size: 1.6rem; block-size: 1.5px; background: currentColor; }
+
+  .h-section { font-size: var(--step-4); max-inline-size: 18ch; }
+  .h-section em { font-style: italic; color: var(--accent); font-variation-settings: 'SOFT' 100, 'WONK' 1; }
+  .lead { font-size: var(--step-1); line-height: 1.6; color: var(--ink-2); max-inline-size: 38rem; margin-top: 1.2rem; }
+  .section-head { margin-bottom: clamp(2.5rem, 2rem + 2.5vw, 4rem); }
+  .section-head.is-center { text-align: center; }
+  .section-head.is-center .h-section, .section-head.is-center .lead { margin-inline: auto; }
+
+  /* Botões */
+  .btn {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.65em;
+    min-block-size: 3.25rem;
+    padding: 0.85rem 1.6rem;
+    border: 0;
+    border-radius: 999px;
+    font: 650 1rem / 1.2 var(--font-sans);
+    text-decoration: none;
+    text-align: center;
+    isolation: isolate;
+    overflow: hidden;
+    transition: transform 0.25s var(--ease-out), box-shadow 0.25s var(--ease-out), background-color 0.2s;
+  }
+  .btn svg { inline-size: 1.15em; block-size: 1.15em; flex: none; transition: transform 0.25s var(--ease-out); }
+  .btn:hover svg { transform: translateX(3px); }
+  .btn:active { transform: translateY(1px) scale(0.99); }
+  .btn-primary {
+    color: #fff;
+    background: linear-gradient(180deg, var(--terra-400), var(--terra-600));
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.28), 0 0 0 1px rgb(138 58 32 / 0.5), 0 12px 26px -12px rgb(166 74 42 / 0.9);
+  }
+  .btn-primary::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(105deg, transparent 30%, rgb(255 255 255 / 0.28) 48%, transparent 66%);
+    translate: -110% 0;
+    transition: translate 0.8s var(--ease-out);
+  }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.28), 0 0 0 1px rgb(138 58 32 / 0.5), 0 18px 34px -14px rgb(166 74 42 / 0.95); }
+  .btn-primary:hover::after { translate: 110% 0; }
+  .btn-ghost { color: var(--ink); background: transparent; box-shadow: inset 0 0 0 1.5px var(--line); }
+  .btn-ghost:hover { box-shadow: inset 0 0 0 1.5px var(--ink-2); }
+  .btn-lg { min-block-size: 3.75rem; padding-inline: 2rem; font-size: 1.0625rem; }
+  .btn-block { inline-size: 100%; }
+
+  .micro { font-size: var(--step--1); color: var(--ink-3); }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--r-lg);
+    box-shadow: var(--shadow-sm);
+  }
+
+  /* Textura topográfica (mapa) */
+  .contours::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background: url('/textures/contours-light.svg') center / cover no-repeat;
+    mask-image: radial-gradient(120% 90% at 70% 30%, #000 30%, transparent 80%);
+  }
+}
+
+/* ───────────────────────── Utilities ───────────────────────── */
+@layer utilities {
+  .sr-only {
+    position: absolute !important;
+    inline-size: 1px; block-size: 1px;
+    padding: 0; margin: -1px;
+    overflow: hidden; clip: rect(0 0 0 0);
+    white-space: nowrap; border: 0;
+  }
+
+  /* Revelação ao rolar: só com suporte a scroll-driven animations.
+     Sem suporte, o conteúdo simplesmente aparece (nada fica escondido). */
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      /* timeline/range em seletor mais específico: o minificador não pode fundi-los no atalho "animation" */
+      .reveal, .reveal-stagger > * { animation: reveal-up linear both; }
+      .reveal.reveal { animation-timeline: view(); animation-range: entry 0% cover 22%; }
+      .reveal-stagger.reveal-stagger > * { animation-timeline: view(); animation-range: entry 0% cover 18%; }
+    }
+  }
+  @keyframes reveal-up {
+    from { opacity: 0; translate: 0 28px; }
+    to { opacity: 1; translate: 0 0; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+  }
+}

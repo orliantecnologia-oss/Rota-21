@@ -1,0 +1,81 @@
+---
+import Icon from './Icon.astro';
+
+const without = [
+  'Empiezas en Génesis con entusiasmo y a las pocas semanas te atascas.',
+  'Lees pasajes sueltos sin saber dónde encajan.',
+  'Pierdes el hilo, te sientes culpable y abandonas.',
+];
+const withRuta = [
+  'Sabes exactamente qué leer en cada sesión.',
+  'Ubicas cada historia en el mapa antes de leerla.',
+  'Terminas en 21 sesiones y sabes cómo seguir.',
+];
+---
+
+<section class="section problem" aria-labelledby="problema-title">
+  <div class="container grid">
+    <div class="head reveal">
+      <p class="kicker">El problema</p>
+      <h2 class="h-section" id="problema-title">No te falta interés. <em>Te falta un mapa.</em></h2>
+      <p class="lead">
+        La Biblia no es un libro: es una biblioteca de historias escritas a lo largo de siglos. Sin un orden que te ubique,
+        cualquier plan de lectura se vuelve cuesta arriba.
+      </p>
+    </div>
+
+    <div class="compare reveal-stagger">
+      <article class="col col-without">
+        <h3><span class="badge"><Icon name="x" /></span>Leer sin mapa</h3>
+        <ul role="list">{without.map((t) => <li>{t}</li>)}</ul>
+      </article>
+      <article class="col col-with">
+        <h3><span class="badge"><Icon name="check" /></span>Leer con Ruta 21</h3>
+        <ul role="list">{withRuta.map((t) => <li>{t}</li>)}</ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<style>
+  .grid { display: grid; gap: clamp(2.5rem, 2rem + 3vw, 4.5rem); align-items: center; }
+  .head .lead { max-inline-size: 32rem; }
+
+  .compare { display: grid; gap: 1rem; }
+  .col { border-radius: var(--r-lg); padding: clamp(1.4rem, 1.1rem + 1.2vw, 2rem); }
+  .col h3 { display: flex; align-items: center; gap: 0.75rem; font-size: var(--step-2); margin-bottom: 1.1rem; }
+  .badge { display: grid; place-items: center; inline-size: 2.1rem; block-size: 2.1rem; border-radius: 50%; flex: none; }
+  .badge :global(svg) { inline-size: 1.05rem; block-size: 1.05rem; stroke-width: 2.6; }
+  .col ul { display: grid; gap: 0.75rem; }
+  .col li { position: relative; padding-inline-start: 1.35rem; line-height: 1.5; }
+  .col li::before { content: ''; position: absolute; left: 0; top: 0.62em; inline-size: 0.45rem; block-size: 0.45rem; border-radius: 50%; }
+
+  .col-without { border: 1.5px dashed #d8c39b; color: var(--ink-2); }
+  .col-without .badge { background: #f1e1c6; color: var(--terra-600); }
+  .col-without h3 { color: var(--ink-2); }
+  .col-without li::before { background: #d8c39b; }
+
+  .col-with {
+    background: linear-gradient(160deg, var(--forest-800), var(--forest-900));
+    color: var(--parch-100);
+    box-shadow: var(--shadow-md);
+    position: relative;
+    overflow: hidden;
+  }
+  .col-with::after {
+    content: '';
+    position: absolute;
+    inset: -40% -30% auto auto;
+    inline-size: 70%;
+    aspect-ratio: 1;
+    background: radial-gradient(circle, rgb(230 177 90 / 0.28), transparent 65%);
+  }
+  .col-with .badge { background: var(--gold-300); color: var(--forest-900); }
+  .col-with li::before { background: var(--gold-300); }
+
+  @media (min-width: 900px) {
+    .grid { grid-template-columns: 0.95fr 1.05fr; }
+    .compare { grid-template-columns: 1fr 1fr; align-items: stretch; }
+    .col-with { transform: translateY(1.5rem); }
+  }
+</style>

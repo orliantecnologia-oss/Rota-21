@@ -1,0 +1,113 @@
+---
+const links = [
+  { href: '#dentro', label: 'Por dentro' },
+  { href: '#ruta', label: 'La ruta' },
+  { href: '#metodo', label: 'Método' },
+  { href: '#faq', label: 'Preguntas' },
+];
+---
+
+<header class="site-header">
+  <div class="container bar">
+    <a class="brand" href="#top" aria-label="Ruta 21, volver al inicio">
+      <span class="mark" aria-hidden="true">21</span>
+      <span class="word">Ruta 21</span>
+    </a>
+    <nav aria-label="Secciones">
+      <ul role="list">
+        {links.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
+      </ul>
+    </nav>
+    <a class="btn btn-primary cta" href="#oferta">Empezar</a>
+  </div>
+  <div class="progress" aria-hidden="true"></div>
+</header>
+
+<style>
+  .site-header {
+    position: fixed;
+    inset: 0 0 auto;
+    z-index: 50;
+    color: var(--parch-100);
+    background: rgb(7 25 22 / 0.82);
+    backdrop-filter: saturate(1.5) blur(16px);
+    -webkit-backdrop-filter: saturate(1.5) blur(16px);
+    border-bottom: 1px solid rgb(255 246 226 / 0.08);
+  }
+  .bar {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    min-block-size: var(--header-h);
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    text-decoration: none;
+    font: 600 1.2rem/1 var(--font-serif);
+    letter-spacing: -0.01em;
+  }
+  .mark {
+    display: grid;
+    place-items: center;
+    inline-size: 2.1rem;
+    block-size: 2.1rem;
+    border-radius: 50%;
+    border: 1.5px solid var(--gold-400);
+    color: var(--gold-300);
+    font: 700 0.8rem/1 var(--font-sans);
+    background: radial-gradient(circle at 30% 25%, rgb(242 202 120 / 0.25), transparent 70%);
+  }
+  nav { margin-inline-start: auto; }
+  nav ul { display: flex; gap: 0.25rem; }
+  nav a {
+    display: block;
+    padding: 0.6rem 0.9rem;
+    border-radius: 999px;
+    font-size: 0.94rem;
+    font-weight: 500;
+    color: rgb(246 236 216 / 0.78);
+    text-decoration: none;
+    transition: color 0.2s, background-color 0.2s;
+  }
+  nav a:hover { color: #fff; background: rgb(255 246 226 / 0.08); }
+  .cta { min-block-size: 2.75rem; padding: 0.6rem 1.25rem; font-size: 0.95rem; }
+
+  .progress {
+    position: absolute;
+    inset: auto 0 -1px;
+    block-size: 2px;
+    background: linear-gradient(90deg, var(--gold-400), var(--terra-400));
+    transform-origin: left;
+    scale: 0 1;
+  }
+
+  @media (max-width: 860px) {
+    nav { display: none; }
+    .cta { margin-inline-start: auto; }
+  }
+
+  /* Cabeçalho transparente sobre o herói, sólido ao rolar (sem JS) */
+  @supports (animation-timeline: scroll()) {
+    .site-header {
+      background: transparent;
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+      border-color: transparent;
+      animation: header-solid linear both;
+    }
+    .site-header.site-header { animation-timeline: scroll(root); animation-range: 0 140px; }
+    .progress { animation: grow linear both; }
+    .site-header .progress.progress { animation-timeline: scroll(root); }
+  }
+  @keyframes header-solid {
+    to {
+      background: rgb(7 25 22 / 0.84);
+      backdrop-filter: saturate(1.5) blur(16px);
+      -webkit-backdrop-filter: saturate(1.5) blur(16px);
+      border-color: rgb(255 246 226 / 0.08);
+    }
+  }
+  @keyframes grow { to { scale: 1 1; } }
+</style>

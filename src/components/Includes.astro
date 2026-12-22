@@ -1,0 +1,137 @@
+---
+import Icon from './Icon.astro';
+import Book3D from './Book3D.astro';
+import { covers, includes } from '../data/content';
+
+const [main, ...rest] = includes;
+const forYes = [
+  'Quieres empezar o retomar la lectura de la Biblia con contexto.',
+  'Prefieres algo breve y guiado, no un curso largo de teología.',
+  'Quieres avanzar a tu ritmo, sin presión ni culpa.',
+];
+const forNo = [
+  'Buscas un sustituto de la Biblia: Ruta 21 te acompaña a leerla.',
+  'Esperas milagros, cura, prosperidad o resultados espirituales garantizados.',
+  'Quieres un curso en video: esto es un PDF guiado.',
+];
+---
+
+<section class="section theme-sand" id="contenido" aria-labelledby="contenido-title">
+  <div class="container">
+    <div class="section-head reveal">
+      <p class="kicker">Contenido completo</p>
+      <h2 class="h-section" id="contenido-title">Todo lo que recibes, <em>sin letra pequeña.</em></h2>
+    </div>
+
+    <div class="bento">
+      <article class="feature reveal">
+        <div class="feature-copy">
+          <span class="big" aria-hidden="true">21</span>
+          <h3>{main.title}</h3>
+          <p>{main.text}</p>
+        </div>
+        <div class="feature-book">
+          <Book3D src={covers.principal} alt="Portada de Ruta 21, Tu primer mapa de la Biblia" width="min(100%, 240px)" rotate={-22} thickness={24} sizes="240px" widths={[240, 480]} />
+        </div>
+      </article>
+
+      {rest.map((item) => (
+        <article class="item card reveal">
+          <span class="item-icon"><Icon name={item.icon as any} /></span>
+          <h3>{item.title}</h3>
+          <p>{item.text}</p>
+        </article>
+      ))}
+
+      <article class="item item-accent reveal">
+        <span class="item-icon"><Icon name="lock" /></span>
+        <h3>Tuyo para siempre</h3>
+        <p>Pago único, sin mensualidades. Lo descargas y lo usas cuando quieras.</p>
+      </article>
+    </div>
+
+    <div class="audience">
+      <article class="aud aud-yes reveal">
+        <h3><span class="badge"><Icon name="check" /></span>Es para ti si…</h3>
+        <ul role="list">{forYes.map((t) => <li>{t}</li>)}</ul>
+      </article>
+      <article class="aud aud-no reveal">
+        <h3><span class="badge"><Icon name="x" /></span>No es para ti si…</h3>
+        <ul role="list">{forNo.map((t) => <li>{t}</li>)}</ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<style>
+  .bento { display: grid; gap: 1rem; }
+  .feature {
+    position: relative;
+    overflow: hidden;
+    display: grid;
+    gap: 1.5rem;
+    padding: clamp(1.6rem, 1.2rem + 1.5vw, 2.5rem);
+    border-radius: var(--r-xl);
+    background:
+      radial-gradient(60% 50% at 80% 70%, rgb(230 177 90 / 0.3), transparent 70%),
+      linear-gradient(160deg, var(--forest-800), var(--forest-950));
+    color: var(--parch-100);
+    box-shadow: var(--shadow-md);
+  }
+  .big {
+    display: block;
+    font: italic 500 clamp(4.5rem, 3rem + 6vw, 7.5rem)/0.85 var(--font-serif);
+    font-variation-settings: 'SOFT' 100, 'WONK' 1;
+    background: linear-gradient(180deg, var(--gold-200), var(--gold-500));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .feature h3 { font-size: var(--step-3); margin-top: 0.75rem; }
+  .feature p { margin-top: 0.5rem; color: rgb(246 236 216 / 0.78); max-inline-size: 22rem; }
+  .feature-book { display: grid; place-items: center; padding-block: 0.5rem 1rem; }
+
+  .item { padding: 1.5rem; border-radius: var(--r-lg); transition: transform 0.35s var(--ease-out), box-shadow 0.35s; }
+  .item:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); }
+  .item h3 { font-size: var(--step-1); margin-top: 1rem; }
+  .item p { margin-top: 0.35rem; font-size: 0.95rem; color: var(--ink-2); }
+  .item-icon { display: grid; place-items: center; inline-size: 2.75rem; block-size: 2.75rem; border-radius: 14px; background: var(--parch-200); color: var(--forest-700); }
+  .item-icon :global(svg) { inline-size: 1.35rem; block-size: 1.35rem; }
+  .item-accent { background: linear-gradient(160deg, var(--terra-500), var(--terra-700)); color: #fff6ea; box-shadow: var(--shadow-md); }
+  .item-accent p { color: rgb(255 246 234 / 0.85); }
+  .item-accent .item-icon { background: rgb(255 255 255 / 0.16); color: #fff; }
+
+  .audience { display: grid; gap: 1rem; margin-top: clamp(3rem, 2.5rem + 2vw, 4.5rem); }
+  .aud { padding: clamp(1.5rem, 1.2rem + 1vw, 2.25rem); border-radius: var(--r-xl); }
+  .aud h3 { display: flex; align-items: center; gap: 0.75rem; font-size: var(--step-2); margin-bottom: 1.2rem; }
+  .badge { display: grid; place-items: center; inline-size: 2.2rem; block-size: 2.2rem; border-radius: 50%; flex: none; }
+  .badge :global(svg) { inline-size: 1.1rem; block-size: 1.1rem; stroke-width: 2.6; }
+  .aud ul { display: grid; gap: 0.8rem; }
+  .aud li { position: relative; padding-inline-start: 1.4rem; line-height: 1.5; }
+  .aud li::before { content: ''; position: absolute; left: 0; top: 0.6em; inline-size: 0.45rem; block-size: 0.45rem; border-radius: 50%; }
+  .aud-yes { background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow-sm); }
+  .aud-yes .badge { background: var(--forest-700); color: #fff; }
+  .aud-yes li::before { background: var(--forest-500); }
+  .aud-no { border: 1.5px dashed #d2bb92; color: var(--ink-2); }
+  .aud-no .badge { background: #efdcc0; color: var(--terra-600); }
+  .aud-no h3 { color: var(--ink-2); }
+  .aud-no li::before { background: #d2bb92; }
+
+  @media (max-width: 639px) {
+    .item { display: grid; grid-template-columns: auto 1fr; column-gap: 1rem; align-items: start; padding: 1.2rem; }
+    .item-icon { grid-row: span 2; }
+    .item h3 { margin-top: 0.1rem; }
+  }
+  @media (min-width: 640px) {
+    .bento { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .feature { grid-column: 1 / -1; grid-template-columns: 1.1fr 0.9fr; align-items: center; }
+  }
+  @media (min-width: 1000px) {
+    .bento { grid-template-columns: 1.15fr 1fr 1fr; }
+    .feature { grid-column: 1; grid-row: 1 / span 3; grid-template-columns: 1fr; align-content: space-between; }
+    .audience { grid-template-columns: 1fr 1fr; }
+  }
+  @media (min-width: 640px) and (max-width: 999px) {
+    .audience { grid-template-columns: 1fr 1fr; }
+  }
+</style>

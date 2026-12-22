@@ -1,0 +1,52 @@
+---
+import Icon from './Icon.astro';
+import { site, money } from '../config/site';
+---
+
+<div class="sticky" data-sticky aria-hidden="true" inert>
+  <div class="inner">
+    <p class="copy"><strong>Ruta 21</strong><span>Desde {money(site.prices.esencial)} · Pago único</span></p>
+    <a class="btn btn-primary" href="#oferta">Empezar ahora <Icon name="arrow" /></a>
+  </div>
+</div>
+
+<script>
+  const bar = document.querySelector<HTMLElement>('[data-sticky]');
+  const hero = document.getElementById('top');
+  const offer = document.getElementById('oferta');
+  if (bar && hero && offer) {
+    let heroIn = true;
+    let offerIn = false;
+    const sync = () => {
+      const show = !heroIn && !offerIn;
+      bar.classList.toggle('is-visible', show);
+      bar.toggleAttribute('inert', !show);
+      bar.setAttribute('aria-hidden', String(!show));
+    };
+    new IntersectionObserver(([e]) => { heroIn = e.isIntersecting; sync(); }, { threshold: 0.05 }).observe(hero);
+    new IntersectionObserver(([e]) => { offerIn = e.isIntersecting; sync(); }).observe(offer);
+  }
+</script>
+
+<style>
+  .sticky {
+    position: fixed;
+    inset: auto 0 0;
+    z-index: 60;
+    padding: 0.7rem var(--gutter) calc(0.7rem + env(safe-area-inset-bottom));
+    background: rgb(255 253 248 / 0.92);
+    backdrop-filter: saturate(1.4) blur(16px);
+    -webkit-backdrop-filter: saturate(1.4) blur(16px);
+    border-top: 1px solid var(--line);
+    box-shadow: 0 -16px 40px -20px rgb(11 36 32 / 0.35);
+    translate: 0 110%;
+    transition: translate 0.45s var(--ease-out);
+  }
+  .sticky.is-visible { translate: 0 0; }
+  .inner { display: flex; align-items: center; justify-content: space-between; gap: 1rem; max-inline-size: 640px; margin-inline: auto; }
+  .copy { display: grid; line-height: 1.25; font-size: 0.8rem; color: var(--ink-2); }
+  .copy strong { font: 600 1rem/1.2 var(--font-serif); color: var(--ink); }
+  .btn { min-block-size: 3rem; padding-inline: 1.3rem; font-size: 0.95rem; white-space: nowrap; }
+  @media (max-width: 360px) { .copy { display: none; } .btn { inline-size: 100%; } }
+  @media (min-width: 900px) { .sticky { display: none; } }
+</style>

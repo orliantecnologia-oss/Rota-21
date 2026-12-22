@@ -1,0 +1,415 @@
+---
+import { Image } from 'astro:assets';
+import Icon from './Icon.astro';
+import { covers, extras } from '../data/content';
+import { site, money, isPlaceholder } from '../config/site';
+
+const { esencial, completa, extra } = site.prices;
+const coreExtras = extras.filter((e) => e.core);
+const anchor = esencial + coreExtras.length * extra; // 9,90 + 3 × 4,90
+const savings = anchor - completa;
+const checkoutMissing = isPlaceholder(site.checkout.esencial) || isPlaceholder(site.checkout.completa);
+---
+
+<section class="section theme-dark offer" id="oferta" aria-labelledby="oferta-title">
+  <div class="topo" aria-hidden="true"></div>
+  <div class="container">
+    <div class="section-head is-center reveal">
+      <p class="kicker">Pago único · Sin mensualidades</p>
+      <h2 class="h-section" id="oferta-title">Elige cómo <em>empezar hoy.</em></h2>
+      <p class="lead">Acceso inmediato en tu correo. Lo usas en el celular, la computadora o impreso, para siempre.</p>
+    </div>
+
+    <div
+      class="offer-root"
+      data-offer
+      data-extra-price={extra}
+      data-completa-price={completa}
+    >
+      <fieldset class="plans">
+        <legend class="sr-only">Elige tu plan</legend>
+
+        <label class="plan plan-featured">
+          <input class="sr-only" type="radio" name="plan" value="completa" data-name="Completa" data-price={completa} checked />
+          <span class="ribbon">Recomendada · Mejor valor</span>
+          <span class="plan-visual" aria-hidden="true">
+            <span class="fan">
+              {[covers.cuaderno, covers.salmos, covers.evangelios].map((c, i) => (
+                <Image src={c} alt="" widths={[120, 240]} sizes="96px" loading="lazy" class={`fan-${i}`} />
+              ))}
+              <Image src={covers.principal} alt="" widths={[160, 320]} sizes="130px" loading="lazy" class="fan-main" />
+            </span>
+          </span>
+          <span class="plan-head">
+            <span class="radio" aria-hidden="true"></span>
+            <span class="plan-titles">
+              <span class="plan-name">Ruta 21 Completa</span>
+              <span class="plan-sub">La ruta + 3 extras centrales</span>
+            </span>
+          </span>
+          <span class="plan-price">
+            <s>{money(anchor)}</s>
+            <strong>{money(completa)}</strong>
+            <span class="save">Ahorras {money(savings)}</span>
+          </span>
+          <ul class="plan-list" role="list">
+            <li><Icon name="check" /><span><b>Todo lo de Esencial</b></span></li>
+            {coreExtras.map((e) => <li><Icon name="check" /><span>{e.title}</span></li>)}
+          </ul>
+        </label>
+
+        <label class="plan">
+          <input class="sr-only" type="radio" name="plan" value="esencial" data-name="Esencial" data-price={esencial} />
+          <span class="plan-visual plan-visual-single" aria-hidden="true">
+            <Image src={covers.principal} alt="" widths={[160, 320]} sizes="130px" loading="lazy" class="single" />
+          </span>
+          <span class="plan-head">
+            <span class="radio" aria-hidden="true"></span>
+            <span class="plan-titles">
+              <span class="plan-name">Ruta 21 Esencial</span>
+              <span class="plan-sub">Solo la ruta principal</span>
+            </span>
+          </span>
+          <span class="plan-price">
+            <strong>{money(esencial)}</strong>
+          </span>
+          <ul class="plan-list" role="list">
+            <li><Icon name="check" /><span>21 sesiones guiadas en PDF</span></li>
+            <li><Icon name="check" /><span>Mapa, rastreador y tarjetas</span></li>
+            <li><Icon name="check" /><span>Versión imprimible A4 / Carta</span></li>
+          </ul>
+        </label>
+      </fieldset>
+
+      <div class="checkout-grid">
+        <div class="extras">
+          <div class="extras-head">
+            <h3>¿Quieres sumar algo más?</h3>
+            <p data-extras-sub>Opcional · Suma estos dos por {money(extra)} cada uno.</p>
+          </div>
+          <ul class="bumps" role="list">
+            {extras.map((x) => (
+              <li data-extra data-core={x.core ? 'true' : undefined} hidden={x.core}>
+                <label class="bump">
+                  <input class="sr-only" type="checkbox" value={x.id} data-title={x.title} />
+                  <Image src={x.cover} alt="" widths={[120, 240]} sizes="72px" loading="lazy" class="bump-cover" />
+                  <span class="bump-body">
+                    <span class="bump-title">{x.title}</span>
+                    <span class="bump-text">{x.text}</span>
+                    <span class="bump-price">+{money(extra)}</span>
+                  </span>
+                  <span class="box" aria-hidden="true"><Icon name="check" /></span>
+                </label>
+              </li>
+            ))}
+          </ul>
+          <p class="included" data-included>
+            <Icon name="gift" />
+            <span>Los 3 extras centrales ya vienen incluidos en tu plan Completa.</span>
+          </p>
+        </div>
+
+        <aside class="summary-col">
+          <div class="summary">
+            <h3>Tu pedido</h3>
+            <ul class="lines" role="list" data-lines aria-live="polite">
+              <li><span>Ruta 21 Completa</span><span>{money(completa)}</span></li>
+              <li class="incl"><span>3 extras centrales</span><span>Incluidos</span></li>
+            </ul>
+            <div class="upsell" data-upsell hidden>
+              <p data-upsell-text></p>
+              <button type="button" data-upsell-btn>Cambiar a Completa</button>
+            </div>
+            <div class="total">
+              <span>Total<small>Pago único</small></span>
+              <strong data-total>{money(completa)}</strong>
+            </div>
+            <a
+              class="btn btn-primary btn-lg btn-block"
+              href={checkoutMissing ? '#oferta' : site.checkout.completa}
+              data-checkout
+              data-url-esencial={site.checkout.esencial}
+              data-url-completa={site.checkout.completa}
+            >
+              <span data-cta-label>Comprar ahora — {money(completa)}</span>
+              <Icon name="arrow" />
+            </a>
+            <p class="secure"><Icon name="lock" /><span>Pago seguro · Verás moneda, métodos y total final antes de pagar</span></p>
+            {checkoutMissing && (
+              <p class="cfg-warn" data-cfg-warn>Vista previa: faltan los enlaces de checkout en la configuración del sitio.</p>
+            )}
+          </div>
+
+          <div class="guarantee">
+            <Icon name="shield" />
+            <div>
+              <h3>Garantía de {site.guaranteeDays} días</h3>
+              <p>Si Ruta 21 no es para ti, escribe a soporte dentro de ese plazo y te devolvemos el dinero.</p>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  const fmt = (v: number) => `US$${v.toFixed(2).replace('.', ',')}`;
+  const isPh = (v: string) => /^\[.+\]$/.test(v);
+
+  document.querySelectorAll<HTMLElement>('[data-offer]').forEach((root) => {
+    const EXTRA = Number(root.dataset.extraPrice);
+    const COMPLETA = Number(root.dataset.completaPrice);
+    const plans = [...root.querySelectorAll<HTMLInputElement>('input[name="plan"]')];
+    const items = [...root.querySelectorAll<HTMLElement>('[data-extra]')];
+    const lines = root.querySelector<HTMLElement>('[data-lines]')!;
+    const total = root.querySelector<HTMLElement>('[data-total]')!;
+    const cta = root.querySelector<HTMLAnchorElement>('[data-checkout]')!;
+    const ctaLabel = root.querySelector<HTMLElement>('[data-cta-label]')!;
+    const included = root.querySelector<HTMLElement>('[data-included]')!;
+    const sub = root.querySelector<HTMLElement>('[data-extras-sub]')!;
+    const upsell = root.querySelector<HTMLElement>('[data-upsell]')!;
+    const upsellText = root.querySelector<HTMLElement>('[data-upsell-text]')!;
+    const upsellBtn = root.querySelector<HTMLButtonElement>('[data-upsell-btn]')!;
+    const warn = root.querySelector<HTMLElement>('[data-cfg-warn]');
+
+    const line = (label: string, value: string, cls = '') => {
+      const li = document.createElement('li');
+      if (cls) li.className = cls;
+      const a = document.createElement('span');
+      const b = document.createElement('span');
+      a.textContent = label;
+      b.textContent = value;
+      li.append(a, b);
+      return li;
+    };
+
+    const withUtm = (base: string) => {
+      try {
+        const url = new URL(base);
+        new URLSearchParams(location.search).forEach((v, k) => url.searchParams.set(k, v));
+        return url.toString();
+      } catch {
+        return base;
+      }
+    };
+
+    const update = () => {
+      const plan = plans.find((p) => p.checked) ?? plans[0];
+      const complete = plan.value === 'completa';
+      const price = Number(plan.dataset.price);
+
+      items.forEach((li) => {
+        const core = li.dataset.core === 'true';
+        const input = li.querySelector('input')!;
+        if (core && complete) input.checked = false;
+        li.hidden = core && complete;
+      });
+      included.hidden = !complete;
+      sub.textContent = complete
+        ? `Opcional · Suma estos dos por ${fmt(EXTRA)} cada uno.`
+        : `Opcional · ${fmt(EXTRA)} cada uno. Marca los que quieras.`;
+
+      const picked = items.filter((li) => !li.hidden && li.querySelector('input')!.checked);
+      const value = price + picked.length * EXTRA;
+
+      lines.replaceChildren(line(`Ruta 21 ${plan.dataset.name}`, fmt(price)));
+      if (complete) lines.append(line('3 extras centrales', 'Incluidos', 'incl'));
+      picked.forEach((li) => lines.append(line(li.querySelector('input')!.dataset.title!, `+${fmt(EXTRA)}`)));
+
+      if (total.textContent !== fmt(value)) {
+        total.textContent = fmt(value);
+        total.classList.remove('is-pop');
+        void total.offsetWidth;
+        total.classList.add('is-pop');
+      }
+      ctaLabel.textContent = `Comprar ahora — ${fmt(value)}`;
+
+      const base = complete ? cta.dataset.urlCompleta! : cta.dataset.urlEsencial!;
+      cta.href = isPh(base) ? '#oferta' : withUtm(base);
+
+      const coreN = picked.filter((li) => li.dataset.core === 'true').length;
+      upsell.hidden = complete || coreN === 0;
+      if (!upsell.hidden) {
+        const diff = COMPLETA - value + (picked.length - coreN) * EXTRA;
+        upsellText.textContent =
+          diff > 0.001
+            ? `Por solo ${fmt(diff)} más, la Completa trae los 3 extras centrales.`
+            : 'La Completa trae los 3 extras centrales y te sale igual o más barata.';
+      }
+    };
+
+    plans.forEach((p) => p.addEventListener('change', update));
+    items.forEach((li) => li.querySelector('input')!.addEventListener('change', update));
+    upsellBtn.addEventListener('click', () => {
+      const keep = items.filter((li) => li.dataset.core !== 'true' && li.querySelector('input')!.checked);
+      plans.find((p) => p.value === 'completa')!.checked = true;
+      update();
+      keep.forEach((li) => (li.querySelector('input')!.checked = true));
+      update();
+    });
+    cta.addEventListener('click', (e) => {
+      if (cta.getAttribute('href') === '#oferta') {
+        e.preventDefault();
+        warn?.animate([{ transform: 'translateX(0)' }, { transform: 'translateX(-6px)' }, { transform: 'translateX(6px)' }, { transform: 'translateX(0)' }], { duration: 300 });
+        return;
+      }
+      const w = window as Window & { fbq?: (...args: unknown[]) => void };
+      w.fbq?.('track', 'InitiateCheckout', { currency: 'USD', value: Number(total.textContent!.replace(/[^\d,]/g, '').replace(',', '.')) });
+    });
+
+    update();
+  });
+</script>
+
+<style>
+  .offer { overflow: clip; background: radial-gradient(80% 50% at 50% 0%, var(--forest-800), var(--forest-950) 75%); }
+  .topo { position: absolute; inset: 0; z-index: -1; background: url('/textures/contours-light.svg') center / cover; opacity: 0.5; mask-image: radial-gradient(70% 60% at 50% 30%, #000, transparent); }
+
+  /* Planos */
+  .plans { display: grid; gap: 1.5rem; margin: 0; padding: 0; border: 0; min-inline-size: 0; }
+  .plan {
+    position: relative;
+    display: grid;
+    grid-template-areas: 'visual' 'head' 'price' 'list';
+    gap: 1rem;
+    padding: 1.6rem 1.4rem 1.5rem;
+    border-radius: var(--r-xl);
+    background: var(--parch-50);
+    color: var(--forest-900);
+    cursor: pointer;
+    box-shadow: 0 0 0 2px transparent, var(--shadow-lg);
+    transition: box-shadow 0.3s var(--ease-out), transform 0.3s var(--ease-out);
+  }
+  .plan:hover { transform: translateY(-3px); }
+  .plan:has(input:checked) { box-shadow: 0 0 0 3px var(--gold-400), 0 0 0 9px rgb(230 177 90 / 0.18), var(--shadow-lg); }
+  .plan:has(input:focus-visible) { outline: 3px solid var(--gold-300); outline-offset: 6px; }
+  .ribbon {
+    position: absolute;
+    top: -0.85rem;
+    left: 50%;
+    translate: -50% 0;
+    padding: 0.45rem 0.95rem;
+    border-radius: 99px;
+    background: linear-gradient(180deg, var(--gold-300), var(--gold-500));
+    color: #2b1d05;
+    font-size: 0.72rem;
+    font-weight: 750;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    box-shadow: 0 8px 18px -8px rgb(0 0 0 / 0.5);
+  }
+
+  .plan-visual {
+    grid-area: visual;
+    display: grid;
+    place-items: center;
+    block-size: 150px;
+    margin: -0.25rem -0.25rem 0;
+    border-radius: 20px;
+    background: radial-gradient(70% 80% at 50% 80%, rgb(230 177 90 / 0.4), transparent 70%), linear-gradient(160deg, var(--forest-800), var(--forest-950));
+    overflow: hidden;
+  }
+  .fan { position: relative; inline-size: 260px; block-size: 130px; }
+  .fan :global(img) { position: absolute; bottom: -10px; border-radius: 4px; box-shadow: 0 14px 24px -10px rgb(0 0 0 / 0.7); transition: transform 0.6s var(--ease-out); }
+  .fan :global(.fan-0) { inline-size: 70px; left: 18px; transform: rotate(-14deg); }
+  .fan :global(.fan-1) { inline-size: 70px; left: 64px; bottom: 2px; transform: rotate(-6deg); }
+  .fan :global(.fan-2) { inline-size: 70px; right: 18px; transform: rotate(13deg); }
+  .fan :global(.fan-main) { inline-size: 104px; left: 50%; bottom: -4px; transform: translateX(-30%) rotate(2deg); z-index: 2; }
+  .plan:hover .fan :global(.fan-0) { transform: rotate(-20deg) translateX(-6px); }
+  .plan:hover .fan :global(.fan-2) { transform: rotate(19deg) translateX(6px); }
+  .plan-visual-single :global(.single) { inline-size: 104px; margin-top: 30px; border-radius: 4px; transform: rotate(-3deg); box-shadow: 0 14px 24px -10px rgb(0 0 0 / 0.7); }
+
+  .plan-head { grid-area: head; display: flex; gap: 0.85rem; align-items: center; }
+  .radio { inline-size: 1.5rem; block-size: 1.5rem; border-radius: 50%; border: 2px solid #b8a786; display: grid; place-items: center; flex: none; transition: border-color 0.2s; }
+  .radio::after { content: ''; inline-size: 0.7rem; block-size: 0.7rem; border-radius: 50%; background: var(--terra-500); scale: 0; transition: scale 0.3s var(--ease-spring); }
+  .plan:has(input:checked) .radio { border-color: var(--terra-500); }
+  .plan:has(input:checked) .radio::after { scale: 1; }
+  .plan-titles { display: grid; }
+  .plan-name { font: 600 var(--step-2)/1.15 var(--font-serif); }
+  .plan-sub { font-size: 0.9rem; color: #5b6e68; }
+
+  .plan-price { grid-area: price; display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.25rem 0.7rem; padding-block: 0.25rem 0.5rem; border-bottom: 1px dashed #e2d4b8; }
+  .plan-price s { font-size: 1rem; color: #9b8b6d; }
+  .plan-price strong { font: 600 clamp(2.2rem, 1.8rem + 1.5vw, 2.75rem)/1 var(--font-serif); letter-spacing: -0.02em; color: var(--forest-800); }
+  .save { padding: 0.3rem 0.65rem; border-radius: 99px; background: #fbe6d4; color: var(--terra-700); font-size: 0.8rem; font-weight: 700; }
+  .plan-list { grid-area: list; display: grid; gap: 0.55rem; font-size: 0.95rem; color: #41574f; }
+  .plan-list li { display: flex; gap: 0.6rem; align-items: flex-start; }
+  .plan-list :global(svg) { inline-size: 1.1rem; block-size: 1.1rem; margin-top: 0.2rem; color: var(--forest-500); stroke-width: 2.6; flex: none; }
+  .plan-list b { color: var(--forest-900); }
+
+  /* Checkout */
+  .checkout-grid { display: grid; gap: 2rem; margin-top: clamp(2.5rem, 2rem + 2vw, 3.5rem); align-items: start; }
+  .extras-head h3 { font-size: var(--step-2); }
+  .extras-head p { margin-top: 0.35rem; color: var(--ink-2); font-size: 0.95rem; }
+  .bumps { display: grid; gap: 0.75rem; margin-top: 1.25rem; }
+  .bumps li[hidden] { display: none; }
+  .bump {
+    display: grid;
+    grid-template-columns: 64px 1fr auto;
+    gap: 1rem;
+    align-items: center;
+    padding: 0.75rem 1.1rem 0.75rem 0.75rem;
+    border-radius: var(--r-md);
+    background: var(--parch-50);
+    color: var(--forest-900);
+    cursor: pointer;
+    box-shadow: 0 0 0 2px transparent;
+    transition: box-shadow 0.25s, transform 0.25s var(--ease-out);
+  }
+  .bump:hover { transform: translateX(3px); }
+  .bump:has(input:checked) { box-shadow: 0 0 0 2.5px var(--gold-400); }
+  .bump:has(input:focus-visible) { outline: 3px solid var(--gold-300); outline-offset: 3px; }
+  .bump :global(.bump-cover) { inline-size: 64px; aspect-ratio: 2 / 3; object-fit: cover; border-radius: 4px; box-shadow: 0 8px 16px -6px rgb(11 36 32 / 0.55); }
+  .bump-body { display: grid; gap: 0.15rem; min-inline-size: 0; }
+  .bump-title { font: 600 1.05rem/1.2 var(--font-serif); }
+  .bump-text { font-size: 0.86rem; color: #5b6e68; }
+  .bump-price { font-size: 0.88rem; font-weight: 700; color: var(--terra-600); margin-top: 0.2rem; }
+  .box { display: grid; place-items: center; inline-size: 1.65rem; block-size: 1.65rem; border-radius: 8px; border: 2px solid #b8a786; color: #fff; transition: background-color 0.2s, border-color 0.2s; }
+  .box :global(svg) { inline-size: 1rem; block-size: 1rem; stroke-width: 3; scale: 0; transition: scale 0.3s var(--ease-spring); }
+  .bump:has(input:checked) .box { background: var(--terra-500); border-color: var(--terra-500); }
+  .bump:has(input:checked) .box :global(svg) { scale: 1; }
+  .included { display: flex; gap: 0.75rem; align-items: center; margin-top: 1rem; padding: 0.9rem 1.1rem; border-radius: var(--r-md); border: 1px solid var(--line); background: rgb(255 246 226 / 0.05); color: var(--ink-2); font-size: 0.92rem; }
+  .included[hidden] { display: none; }
+  .included :global(svg) { inline-size: 1.4rem; block-size: 1.4rem; color: var(--gold-300); flex: none; }
+
+  .summary-col { display: grid; gap: 1rem; }
+  .summary { padding: 1.6rem 1.4rem; border-radius: var(--r-xl); background: var(--parch-50); color: var(--forest-900); box-shadow: var(--shadow-lg); }
+  .summary h3 { font-size: var(--step-2); margin-bottom: 1rem; }
+  .lines { display: grid; gap: 0.6rem; font-size: 0.95rem; }
+  .lines :global(li) { display: flex; justify-content: space-between; gap: 1rem; line-height: 1.35; }
+  .lines :global(li span:last-child) { font-weight: 650; white-space: nowrap; }
+  .lines :global(li.incl span:last-child) { color: var(--forest-500); }
+  .upsell { display: grid; gap: 0.7rem; margin-top: 1rem; padding: 0.95rem 1rem; border-radius: 14px; background: #fff3d9; border: 1px solid #efd398; font-size: 0.9rem; line-height: 1.45; }
+  .upsell[hidden] { display: none; }
+  .upsell button { justify-self: start; padding: 0.5rem 1rem; border-radius: 99px; border: 1.5px solid var(--terra-500); background: #fff; color: var(--terra-600); font-size: 0.88rem; font-weight: 700; transition: background-color 0.2s, color 0.2s; }
+  .upsell button:hover { background: var(--terra-500); color: #fff; }
+  .total { display: flex; justify-content: space-between; align-items: flex-end; gap: 1rem; margin: 1.1rem 0 1.25rem; padding-top: 1.1rem; border-top: 1px dashed #e2d4b8; }
+  .total > span { font-weight: 650; line-height: 1.25; }
+  .total small { display: block; font-size: 0.8rem; font-weight: 500; color: #5b6e68; }
+  .total strong { font: 600 2.25rem/1 var(--font-serif); letter-spacing: -0.02em; color: var(--forest-800); }
+  .total strong.is-pop { animation: pop 0.45s var(--ease-spring); }
+  @keyframes pop { 40% { scale: 1.08; color: var(--terra-600); } }
+  .summary .btn { padding-inline: 1.1rem; gap: 0.5rem; font-size: 1rem; }
+  .secure { display: flex; justify-content: center; align-items: center; gap: 0.45rem; margin-top: 0.85rem; font-size: 0.8rem; color: #5b6e68; text-align: center; }
+  .secure :global(svg) { flex: none; inline-size: 0.95rem; block-size: 0.95rem; }
+  .cfg-warn { margin-top: 0.75rem; padding: 0.6rem 0.8rem; border-radius: 10px; background: #fde8e1; color: #8a2c14; font-size: 0.8rem; text-align: center; }
+
+  .guarantee { display: grid; grid-template-columns: auto 1fr; gap: 1rem; align-items: start; padding: 1.4rem; border-radius: var(--r-xl); border: 1px solid var(--line); background: rgb(255 246 226 / 0.05); }
+  .guarantee > :global(svg) { inline-size: 2.75rem; block-size: 2.75rem; color: var(--gold-300); stroke-width: 1.6; }
+  .guarantee h3 { font-size: var(--step-1); overflow-wrap: anywhere; }
+  .guarantee p { margin-top: 0.35rem; font-size: 0.92rem; color: var(--ink-2); }
+
+  @media (min-width: 760px) {
+    .plans { grid-template-columns: 1fr 1fr; align-items: stretch; }
+    .plan { grid-template-rows: auto auto auto 1fr; }
+    .plan-visual { block-size: 190px; }
+    .fan { scale: 1.3; transform-origin: 50% 100%; }
+    .plan-visual-single :global(.single) { inline-size: 132px; margin-top: 44px; }
+  }
+  @media (min-width: 1000px) {
+    .checkout-grid { grid-template-columns: minmax(0, 1fr) 400px; gap: 3rem; }
+    .summary-col { position: sticky; top: calc(var(--header-h) + 1.5rem); }
+  }
+</style>

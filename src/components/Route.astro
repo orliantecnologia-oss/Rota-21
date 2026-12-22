@@ -1,0 +1,264 @@
+---
+import { weeks, sessions, eras } from '../data/content';
+
+const eraById = Object.fromEntries(eras.map((e) => [e.id, e]));
+
+// Trilho em onda com 21 paradas (coordenadas calculadas no build)
+const W = 1000, H = 170, X0 = 28, X1 = 972;
+const yAt = (x: number) => 86 + 36 * Math.sin(((x - X0) / (X1 - X0)) * Math.PI * 2.5 + 0.35);
+let d = '';
+for (let i = 0; i <= 240; i++) {
+  const x = X0 + ((X1 - X0) * i) / 240;
+  d += `${i ? 'L' : 'M'}${x.toFixed(1)},${yAt(x).toFixed(1)}`;
+}
+const stations = sessions.map((s, i) => {
+  const x = X0 + ((X1 - X0) * i) / (sessions.length - 1);
+  const y = yAt(x);
+  return { ...s, x, y, color: eraById[s.era].color, labelY: i % 2 ? y + 34 : y - 22 };
+});
+
+const booksOf = (refs: string[]) => [
+  ...new Set(
+    refs
+      .flatMap((r) => r.split(/;| y /))
+      .map((p) => p.replace(/^\s*\d\s+/, '').replace(/[\d–\-\s,]+$/, '').trim())
+      .filter(Boolean),
+  ),
+];
+---
+
+<section class="section theme-dark route" id="ruta" aria-labelledby="ruta-title">
+  <div class="topo" aria-hidden="true"></div>
+  <div class="container">
+    <div class="section-head is-center reveal">
+      <p class="kicker">La ruta</p>
+      <h2 class="h-section" id="ruta-title">21 paradas. <em>Una sola historia.</em></h2>
+      <p class="lead">De Génesis a las primeras comunidades, en el orden que te ayuda a entender cómo encaja cada parte.</p>
+    </div>
+
+    <div class="rail-wrap reveal">
+      <svg class="rail" viewBox={`0 0 ${W} ${H}`} role="group" aria-label="Las 21 sesiones en el mapa">
+        <path class="rail-shadow" d={d} />
+        <path class="rail-line" d={d} pathLength="1" />
+        {stations.map((s) => (
+          <a href={`#s-${s.n}`} class="station" data-station={s.n} aria-label={`Sesión ${s.n}: ${s.title}`}>
+            <circle cx={s.x} cy={s.y} r="16" class="hit" />
+            <circle cx={s.x} cy={s.y} r="8.5" fill={s.color} class="pin" />
+            <text x={s.x} y={s.labelY} text-anchor="middle">{s.n}</text>
+          </a>
+        ))}
+      </svg>
+      <ul class="legend" role="list">
+        {eras.map((e) => <li style={`--c:${e.color}`}><span />{e.name}</li>)}
+      </ul>
+    </div>
+
+    <div class="weeks" data-tabs>
+      <div class="tablist" role="tablist" aria-label="Semanas de la ruta">
+        {weeks.map((w, i) => (
+          <button
+            type="button"
+            role="tab"
+            id={`tab-${i}`}
+            aria-controls={`panel-${i}`}
+            aria-selected={i === 0 ? 'true' : 'false'}
+            tabindex={i === 0 ? 0 : -1}
+          >
+            <span class="tab-name">{w.name}</span>
+            <span class="tab-sub">{w.subtitle}</span>
+          </button>
+        ))}
+      </div>
+
+      {weeks.map((w, i) => (
+        <div class="panel" role="tabpanel" id={`panel-${i}`} aria-labelledby={`tab-${i}`} hidden={i !== 0}>
+          <aside class="week-card">
+            <p class="week-kicker">{w.name}</p>
+            <h3>{w.subtitle}</h3>
+            <p class="week-meta">7 sesiones · 10–15 min cada una</p>
+            <p class="week-books-label">Libros que visitas</p>
+            <ul class="week-books" role="list">
+              {booksOf(w.sessions.map((s) => s.ref)).map((b) => <li>{b}</li>)}
+            </ul>
+          </aside>
+          <ol class="sessions" role="list">
+            {w.sessions.map((s) => (
+              <li class="session" id={`s-${s.n}`} tabindex="-1" style={`--c:${eraById[s.era].color}`}>
+                <span class="n">{s.n}</span>
+                <span class="body">
+                  <span class="t">{s.title}</span>
+                  <span class="r">{s.ref}</span>
+                </span>
+                <span class="era">{eraById[s.era].name}</span>
+              </li>
+            ))}
+          </ol>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-tabs]').forEach((root) => {
+    const tabs = [...root.querySelectorAll<HTMLButtonElement>('[role="tab"]')];
+    const panels = tabs.map((t) => document.getElementById(t.getAttribute('aria-controls')!)!);
+
+    const select = (index: number, focus = true) => {
+      const apply = () => {
+        tabs.forEach((t, i) => {
+          const on = i === index;
+          t.setAttribute('aria-selected', String(on));
+          t.tabIndex = on ? 0 : -1;
+          panels[i].hidden = !on;
+        });
+      };
+      const doc = document as Document & { startViewTransition?: (cb: () => void) => unknown };
+      if (doc.startViewTransition && !matchMedia('(prefers-reduced-motion: reduce)').matches) doc.startViewTransition(apply);
+      else apply();
+      if (focus) tabs[index].focus();
+    };
+
+    tabs.forEach((tab, i) => {
+      tab.addEventListener('click', () => select(i));
+      tab.addEventListener('keydown', (e) => {
+        const keys: Record<string, number> = { ArrowRight: 1, ArrowLeft: -1 };
+        if (e.key in keys) { e.preventDefault(); select((i + keys[e.key] + tabs.length) % tabs.length); }
+        if (e.key === 'Home') { e.preventDefault(); select(0); }
+        if (e.key === 'End') { e.preventDefault(); select(tabs.length - 1); }
+      });
+    });
+
+    // Clique numa parada do trilho → abre a semana e destaca a sessão
+    document.querySelectorAll<SVGAElement>('[data-station]').forEach((st) => {
+      st.addEventListener('click', (e) => {
+        e.preventDefault();
+        const n = Number(st.dataset.station);
+        const item = document.getElementById(`s-${n}`);
+        if (!item) return;
+        const panelIndex = panels.findIndex((p) => p.contains(item));
+        select(panelIndex, false);
+        root.querySelectorAll('.session.is-focus').forEach((el) => el.classList.remove('is-focus'));
+        requestAnimationFrame(() => {
+          item.classList.add('is-focus');
+          item.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          item.focus({ preventScroll: true });
+        });
+      });
+    });
+  });
+</script>
+
+<style>
+  .route { overflow: clip; background: radial-gradient(70% 50% at 50% 0%, var(--forest-800), var(--forest-900) 70%); }
+  .topo { position: absolute; inset: 0; z-index: -1; background: url('/textures/contours-light.svg') center / cover; opacity: 0.6; mask-image: linear-gradient(transparent, #000 20%, #000 60%, transparent); }
+
+  .rail-wrap { margin-bottom: clamp(2.5rem, 2rem + 2vw, 4rem); }
+  .rail { inline-size: 100%; block-size: auto; overflow: visible; }
+  .rail-shadow { fill: none; stroke: rgb(255 246 226 / 0.08); stroke-width: 10; stroke-linecap: round; }
+  .rail-line { fill: none; stroke: var(--gold-300); stroke-width: 2.5; stroke-linecap: round; filter: drop-shadow(0 0 6px rgb(242 202 120 / 0.45)); }
+  .station { cursor: pointer; outline: none; }
+  .station .hit { fill: transparent; }
+  .station .pin { stroke: var(--forest-900); stroke-width: 4; transition: r 0.3s var(--ease-spring); }
+  .station text { fill: var(--ink-2); font: 600 15px var(--font-sans); transition: fill 0.2s; }
+  .station:hover .pin, .station:focus-visible .pin { r: 12; }
+  .station:hover text, .station:focus-visible text { fill: #fff; }
+  .station:focus-visible .hit { stroke: var(--gold-300); stroke-width: 2; }
+
+  .legend { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem 1.25rem; margin-top: 1.25rem; }
+  .legend li { display: flex; align-items: center; gap: 0.5rem; font-size: 0.88rem; color: var(--ink-2); }
+  .legend span { inline-size: 0.7rem; block-size: 0.7rem; border-radius: 50%; background: var(--c); box-shadow: 0 0 12px var(--c); }
+
+  .tablist {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.35rem;
+    padding: 0.35rem;
+    border-radius: 18px;
+    background: rgb(255 246 226 / 0.06);
+    border: 1px solid var(--line);
+    margin-bottom: 1.5rem;
+  }
+  [role='tab'] {
+    display: grid;
+    gap: 0.15rem;
+    padding: 0.8rem 0.6rem;
+    border: 0;
+    border-radius: 14px;
+    background: transparent;
+    color: var(--ink-2);
+    text-align: center;
+    transition: background-color 0.25s, color 0.25s;
+  }
+  [role='tab']:hover { color: var(--ink); background: rgb(255 246 226 / 0.05); }
+  [role='tab'][aria-selected='true'] { background: var(--parch-50); color: var(--forest-900); box-shadow: 0 10px 24px -14px rgb(0 0 0 / 0.6); }
+  .tab-name { font: 600 1.02rem/1.2 var(--font-serif); }
+  .tab-sub { font-size: 0.76rem; opacity: 0.8; }
+
+  .panel { display: grid; gap: 1.25rem; view-transition-name: week-panel; }
+  .panel[hidden] { display: none; }
+  .week-card {
+    padding: clamp(1.4rem, 1.1rem + 1vw, 2rem);
+    border-radius: var(--r-xl);
+    background: linear-gradient(160deg, rgb(255 246 226 / 0.08), rgb(255 246 226 / 0.02));
+    border: 1px solid var(--line);
+  }
+  .week-kicker { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold-300); }
+  .week-card h3 { font-size: var(--step-3); margin-top: 0.5rem; }
+  .week-meta { margin-top: 0.6rem; color: var(--ink-2); font-size: 0.95rem; }
+  .week-books-label { margin-top: 1.4rem; font-size: 0.75rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-3); }
+  .week-books { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.6rem; }
+  .week-books li { padding: 0.3rem 0.7rem; border-radius: 99px; background: rgb(255 246 226 / 0.08); font-size: 0.85rem; }
+
+  .sessions { display: grid; gap: 0.5rem; }
+  .session {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.85rem 1rem;
+    border-radius: var(--r-md);
+    background: rgb(255 246 226 / 0.04);
+    border: 1px solid var(--line);
+    transition: background-color 0.3s, border-color 0.3s, transform 0.3s var(--ease-out);
+    outline: none;
+  }
+  .session:hover { background: rgb(255 246 226 / 0.08); transform: translateX(4px); }
+  .session.is-focus { border-color: var(--c); background: color-mix(in srgb, var(--c) 16%, transparent); }
+  .n {
+    display: grid;
+    place-items: center;
+    inline-size: 2.4rem;
+    block-size: 2.4rem;
+    border-radius: 50%;
+    font: 600 1rem/1 var(--font-serif);
+    color: var(--forest-950);
+    background: var(--c);
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--c) 22%, transparent);
+  }
+  .body { display: grid; gap: 0.1rem; }
+  .t { font-weight: 600; line-height: 1.3; }
+  .r { font-size: 0.86rem; color: var(--ink-2); }
+  .era { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.04em; color: var(--c); white-space: nowrap; }
+
+  @media (max-width: 640px) {
+    .station text { display: none; }
+    .era { display: none; }
+    .tab-sub { display: none; }
+  }
+  @media (min-width: 900px) {
+    .panel { grid-template-columns: 320px 1fr; align-items: start; }
+    .week-card { position: sticky; top: calc(var(--header-h) + 1.5rem); }
+  }
+
+  /* O trilho se desenha conforme a rolagem */
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      .rail-line { stroke-dasharray: 1; animation: draw linear both; }
+      .rail .rail-line.rail-line { animation-timeline: view(); animation-range: entry 10% cover 55%; }
+    }
+  }
+  @keyframes draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+
+  ::view-transition-old(week-panel), ::view-transition-new(week-panel) { animation-duration: 0.28s; }
+</style>
