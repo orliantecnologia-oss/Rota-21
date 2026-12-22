@@ -16,7 +16,7 @@ const { title = site.title, description = site.description, viewContent, viewVal
 
 const canonical = new URL(Astro.url.pathname.replace(/\/$/, '') || '/', SITE_URL + '/');
 const ogImage = new URL('/og-ruta-21.jpg', SITE_URL + '/');
-const pixelConfig = JSON.stringify({ id: META_PIXEL_ID, content: viewContent ?? null, value: viewValue ?? null, currency: site.currency });
+const pixelConfig = JSON.stringify({ content_name: viewContent, content_type: 'product', value: viewValue, currency: site.currency });
 
 if (!isLaunchReady) {
   console.warn(`\n[Ruta 21] Faltan ${missingConfig.length} datos de configuración (${missingConfig.join(', ')}). La página se publica con noindex.\n`);
@@ -63,23 +63,18 @@ const jsonLd = {
     <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
 
     {/* Meta Pixel: só PageView e ViewContent. InitiateCheckout e Purchase são medidos no checkout da Cakto. */}
-    <script is:inline define:vars={{ pixelConfig }}>
-      (function (cfg) {
-        cfg = JSON.parse(cfg);
-        if (window.__ruta21Pixel) return;
-        window.__ruta21Pixel = true;
-        !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-        n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
-        n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
-        t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
-        document,'script','https://connect.facebook.net/en_US/fbevents.js');
-        fbq('init', cfg.id);
-        fbq('track', 'PageView');
-        if (cfg.content) {
-          fbq('track', 'ViewContent', { content_name: cfg.content, content_type: 'product', value: cfg.value, currency: cfg.currency });
-        }
-      })(pixelConfig);
-    </script>
+    <!-- Meta Pixel Code -->
+    <script is:inline set:html={`!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '${META_PIXEL_ID}');
+fbq('track', 'PageView');${viewContent ? `
+fbq('track', 'ViewContent', ${pixelConfig});` : ''}`} />
     <noscript><img height="1" width="1" style="display:none" alt="" src={`https://www.facebook.com/tr?id=${META_PIXEL_ID}&ev=PageView&noscript=1`} /></noscript>
   </head>
   <body>
