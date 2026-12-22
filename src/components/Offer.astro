@@ -42,7 +42,7 @@ const optionalExtras = extras.filter((e) => !e.core);
           </span>
           <span class="plan-price">
             <strong>{money(completa)}</strong>
-            <span class="plan-note">Todo lo de Esencial + 3 guías por <b>{money(completa - esencial)}</b> más.</span>
+            <span class="plan-note">{`Todo lo de Esencial + 3 guías por ${money(completa - esencial)} más.`}</span>
           </span>
           <ul class="plan-list" role="list">
             <li><Icon name="check" /><span><b>Todo lo de Esencial</b></span></li>
@@ -163,22 +163,43 @@ const optionalExtras = extras.filter((e) => !e.core);
     const cta = root.querySelector<HTMLAnchorElement>('[data-checkout]')!;
     const label = root.querySelector<HTMLElement>('[data-cta-label]')!;
 
+    /* ViewContent da Completa já sai no carregamento (Base.astro); cada plano só é enviado uma vez. */
+    const viewed = new Set<string>(['Ruta 21 Completa']);
+
     const update = () => {
       const plan = plans.find((p) => p.checked) ?? plans[0];
       const value = fmt(Number(plan.dataset.price));
+      const text = `Comprar ${plan.dataset.name!.replace('Ruta 21 ', '')} — ${value}`;
+      const href = withParams(plan.dataset.url!);
       name.textContent = plan.dataset.name!;
       price.textContent = value;
       total.textContent = value;
-      label.textContent = `Comprar ${plan.dataset.name!.replace('Ruta 21 ', '')} — ${value}`;
-      cta.href = withParams(plan.dataset.url!);
+      label.textContent = text;
+      cta.href = href;
+      /* O CTA final acompanha o plano escolhido. */
+      document.querySelectorAll<HTMLAnchorElement>('[data-follow-plan]').forEach((a) => {
+        a.href = href;
+        const l = a.querySelector<HTMLElement>('[data-follow-label]');
+        if (l) l.textContent = text;
+      });
+      return plan;
     };
 
-    plans.forEach((p) => p.addEventListener('change', update));
+    plans.forEach((p) =>
+      p.addEventListener('change', () => {
+        const plan = update();
+        const fbq = (window as any).fbq;
+        if (typeof fbq === 'function' && !viewed.has(plan.dataset.name!)) {
+          viewed.add(plan.dataset.name!);
+          fbq('track', 'ViewContent', { content_name: plan.dataset.name, content_type: 'product', value: Number(plan.dataset.price), currency: 'USD' });
+        }
+      })
+    );
     update();
   });
 
   /* Outros botões que apontam direto para a Cakto também recebem as UTMs. */
-  document.querySelectorAll<HTMLAnchorElement>('a[href^="https://pay.cakto.com.br/"]:not([data-checkout])').forEach((a) => {
+  document.querySelectorAll<HTMLAnchorElement>('a[href^="https://pay.cakto.com.br/"]:not([data-checkout]):not([data-follow-plan])').forEach((a) => {
     a.href = withParams(a.href);
   });
 </script>

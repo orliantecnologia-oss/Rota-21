@@ -14,7 +14,7 @@ import { site, money, CHECKOUT_COMPLETA, GUARANTEE_DAYS } from '../config/site';
         <h2 id="final-title">Hoy no necesitas leer toda la Biblia.</h2>
         <p class="lead">Solo necesitas saber dónde estás y cuál es el siguiente paso.</p>
         <div class="final-actions">
-          <a class="btn btn-primary btn-lg" href={CHECKOUT_COMPLETA}>Comprar Completa — {money(site.prices.completa)} <Icon name="arrow" /></a>
+          <a class="btn btn-primary btn-lg" href={CHECKOUT_COMPLETA} data-follow-plan><span data-follow-label>{`Comprar Completa — ${money(site.prices.completa)}`}</span> <Icon name="arrow" /></a>
           <a class="btn btn-ghost btn-lg final-ghost" href="#oferta">Comparar planes</a>
         </div>
         <p class="meta">Guía digital en PDF · No se envía libro físico · Pago único · Garantía de {GUARANTEE_DAYS} días</p>
