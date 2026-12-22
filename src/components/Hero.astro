@@ -21,25 +21,31 @@ const trust = [
 
   <div class="container grid">
     <div class="copy">
-      <p class="eyebrow"><span class="pulse"></span>Guía digital · 21 sesiones guiadas</p>
+      <p class="eyebrow"><span class="pulse"></span>Guía digital en PDF · 21 sesiones guiadas</p>
       <h1 id="hero-title">Lee la Biblia <em>sin perderte</em> en el camino.</h1>
       <p class="lead">
         Ruta 21 es tu primer mapa: 21 sesiones breves para ubicar las grandes historias, entender su contexto y terminar
         sabiendo cómo seguir leyendo por tu cuenta.
       </p>
       <div class="actions">
-        <a class="btn btn-primary btn-lg" href="#oferta">Quiero mi mapa de la Biblia <Icon name="arrow" /></a>
+        <a class="btn btn-primary btn-lg" href="#oferta">Ver planes desde {money(site.prices.esencial)} <Icon name="arrow" /></a>
         <a class="btn btn-ghost btn-lg ghost" href="#dentro">Ver por dentro</a>
       </div>
-      <p class="price-line">
-        Desde <strong>{money(site.prices.esencial)}</strong><span>·</span>Pago único<span>·</span>Acceso inmediato
-      </p>
+      <ul class="price-line" role="list">
+        <li>Desde <strong>{money(site.prices.esencial)}</strong></li>
+        <li>Pago único</li>
+      </ul>
+      <ul class="digital-note" role="list">
+        <li><Icon name="check" />Guía digital en PDF</li>
+        <li><Icon name="check" />Acceso después del pago aprobado</li>
+        <li><Icon name="check" />No se envía libro físico</li>
+      </ul>
       <ul class="trust" role="list">
         {trust.map((t) => <li><Icon name={t.icon} /><span>{t.text}</span></li>)}
       </ul>
     </div>
 
-    <div class="stage" aria-label="Ruta 21 y dos de sus extras en formato digital" role="img">
+    <div class="stage" aria-label="Portadas digitales de Ruta 21, Salmos para días difíciles y Ruta de los Evangelios" role="img">
       <div class="slot slot-left">
         <Book3D src={covers.salmos} alt="" width="100%" rotate={-32} thickness={18} sizes="200px" widths={[200, 400]} />
       </div>
@@ -144,9 +150,13 @@ const trust = [
   .actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 2rem; }
   .ghost { color: var(--ink); box-shadow: inset 0 0 0 1.5px rgb(255 246 226 / 0.25); }
   .ghost:hover { box-shadow: inset 0 0 0 1.5px rgb(255 246 226 / 0.55); }
-  .price-line { margin-top: 1rem; font-size: var(--step--1); color: var(--ink-2); }
+  .price-line { display: flex; flex-wrap: wrap; gap: 0.15rem 0; margin-top: 1rem; font-size: var(--step--1); color: var(--ink-2); }
+  .price-line li { white-space: nowrap; }
+  .price-line li + li::before { content: '·'; margin-inline: 0.5rem; opacity: 0.5; }
   .price-line strong { color: var(--ink); }
-  .price-line span { margin-inline: 0.5rem; opacity: 0.5; }
+  .digital-note li { display: flex; align-items: center; gap: 0.35rem; white-space: nowrap; }
+  .digital-note { display: flex; flex-wrap: wrap; gap: 0.3rem 1rem; margin-top: 0.5rem; font-size: var(--step--1); font-weight: 600; color: var(--gold-300); }
+  .digital-note :global(svg) { inline-size: 1rem; block-size: 1rem; stroke-width: 2.6; flex: none; }
 
   .trust {
     display: grid;
@@ -168,9 +178,10 @@ const trust = [
     margin-inline: auto;
   }
   .slot { position: absolute; }
-  .slot-main { inline-size: 52%; left: 24%; top: 20%; z-index: 3; }
-  .slot-left { inline-size: 30%; left: 1%; top: 13%; z-index: 1; filter: brightness(0.72) saturate(0.9); }
-  .slot-right { inline-size: 30%; right: 1%; top: 37%; z-index: 2; filter: brightness(0.82); }
+  /* Capas laterais sem sobreposição: o título de cada livro fica inteiro e a principal é o foco. */
+  .slot-main { inline-size: 48%; left: 26%; top: 19%; z-index: 3; }
+  .slot-left { inline-size: 26%; left: 0; top: 15%; z-index: 1; filter: brightness(0.8) saturate(0.92); }
+  .slot-right { inline-size: 26%; right: 0; top: 36%; z-index: 2; filter: brightness(0.86); }
 
   .chip {
     position: absolute;

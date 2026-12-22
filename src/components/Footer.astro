@@ -1,5 +1,5 @@
 ---
-import { site } from '../config/site';
+import { site, SELLER_LEGAL_NAME, SUPPORT_EMAIL, SUPPORT_RESPONSE, GUARANTEE_DAYS, EDITORIAL_NAME } from '../config/site';
 const year = new Date().getFullYear();
 ---
 
@@ -9,35 +9,35 @@ const year = new Date().getFullYear();
       <span class="mark" aria-hidden="true">21</span>
       <div>
         <p class="name">{site.name}</p>
-        <p class="tag">{site.tagline}</p>
+        <p class="tag">{site.tagline} · Un proyecto editorial digital de {EDITORIAL_NAME}</p>
       </div>
     </div>
     <p class="disclaimer">
-      Guía de lectura original. Las referencias se leen en la traducción de cada lector. Las imágenes ilustran el contenido
-      digital; no se envía producto físico.
+      Guía de lectura original en formato digital (PDF). Las referencias se leen en la traducción de cada lector. Las
+      imágenes ilustran el contenido digital; no se envía libro físico. El acceso se entrega después del pago aprobado.
     </p>
     <nav aria-label="Legal" class="legal">
-      <a href={site.legal.terms}>Términos</a>
-      <a href={site.legal.privacy}>Privacidad</a>
-      <a href={site.legal.refund}>Reembolso</a>
+      <a href="/terminos">Términos de uso y compra</a>
+      <a href="/privacidad">Política de privacidad</a>
+      <a href="/reembolso">Reembolso y garantía</a>
     </nav>
     <p class="meta">
-      © {year} {site.name} · Vendedor: {site.seller} · Soporte: {site.supportEmail} · Garantía: {site.guaranteeDays} días
+      © {year} {site.name} · Vendedor: {SELLER_LEGAL_NAME} · Soporte en español: <a href={`mailto:${SUPPORT_EMAIL}`}>{SUPPORT_EMAIL}</a> (respuesta en hasta {SUPPORT_RESPONSE}) · Garantía de {GUARANTEE_DAYS} días
     </p>
   </div>
 </footer>
 
 <style>
-  .footer { background: var(--forest-950); color: #b5a98f; padding-block: 3.5rem calc(6.5rem + env(safe-area-inset-bottom)); font-size: 0.88rem; }
+  .footer { background: var(--forest-950); color: #c4b89d; padding-block: 3.5rem calc(2.5rem + env(safe-area-inset-bottom)); font-size: 0.88rem; }
   .inner { display: grid; gap: 1.5rem; }
   .brand { display: flex; gap: 0.85rem; align-items: center; }
-  .mark { display: grid; place-items: center; inline-size: 2.4rem; block-size: 2.4rem; border-radius: 50%; border: 1.5px solid var(--gold-400); color: var(--gold-300); font: 700 0.85rem/1 var(--font-sans); }
+  .mark { display: grid; place-items: center; inline-size: 2.4rem; block-size: 2.4rem; border-radius: 50%; border: 1.5px solid var(--gold-400); color: var(--gold-300); font: 700 0.85rem/1 var(--font-sans); flex: none; }
   .name { font: 600 1.2rem/1.1 var(--font-serif); color: var(--parch-100); }
   .tag { font-size: 0.85rem; }
   .disclaimer { max-inline-size: 42rem; line-height: 1.6; }
-  .legal { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; }
-  .legal a { color: var(--parch-200); text-decoration: none; border-bottom: 1px solid rgb(255 246 226 / 0.25); }
-  .legal a:hover { border-color: var(--gold-300); }
-  .meta { padding-top: 1.5rem; border-top: 1px solid rgb(255 246 226 / 0.08); font-size: 0.8rem; overflow-wrap: anywhere; }
-  @media (min-width: 900px) { .footer { padding-bottom: 3.5rem; } }
+  .legal { display: flex; flex-wrap: wrap; gap: 0.25rem 1.5rem; }
+  .legal a { display: inline-flex; align-items: center; min-block-size: 44px; color: var(--parch-200); text-decoration: underline; text-decoration-color: rgb(255 246 226 / 0.3); text-underline-offset: 4px; }
+  .legal a:hover { text-decoration-color: var(--gold-300); }
+  .meta { padding-top: 1.5rem; border-top: 1px solid rgb(255 246 226 / 0.08); font-size: 0.8rem; line-height: 1.7; overflow-wrap: anywhere; }
+  .meta a { color: var(--parch-200); }
 </style>

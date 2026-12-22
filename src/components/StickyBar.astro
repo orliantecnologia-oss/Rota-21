@@ -5,8 +5,8 @@ import { site, money } from '../config/site';
 
 <div class="sticky" data-sticky aria-hidden="true" inert>
   <div class="inner">
-    <p class="copy"><strong>Ruta 21</strong><span>Desde {money(site.prices.esencial)} · Pago único</span></p>
-    <a class="btn btn-primary" href="#oferta">Empezar ahora <Icon name="arrow" /></a>
+    <p class="copy"><strong>Ruta 21 · PDF</strong><span>Desde {money(site.prices.esencial)} · Pago único</span></p>
+    <a class="btn btn-primary" href="#oferta">Ver planes <Icon name="arrow" /></a>
   </div>
 </div>
 
@@ -16,15 +16,18 @@ import { site, money } from '../config/site';
   const offer = document.getElementById('oferta');
   if (bar && hero && offer) {
     let heroIn = true;
-    let offerIn = false;
+    // Só aparece entre o fim do herói e o começo da oferta: some perto da oferta, FAQ e rodapé.
+    const beforeOffer = () => offer.getBoundingClientRect().top > innerHeight * 0.9;
+    addEventListener('scroll', () => sync(), { passive: true });
+    addEventListener('resize', () => sync(), { passive: true });
     const sync = () => {
-      const show = !heroIn && !offerIn;
+      const show = !heroIn && beforeOffer();
+      if (show === bar.classList.contains('is-visible')) return;
       bar.classList.toggle('is-visible', show);
       bar.toggleAttribute('inert', !show);
       bar.setAttribute('aria-hidden', String(!show));
     };
     new IntersectionObserver(([e]) => { heroIn = e.isIntersecting; sync(); }, { threshold: 0.05 }).observe(hero);
-    new IntersectionObserver(([e]) => { offerIn = e.isIntersecting; sync(); }).observe(offer);
   }
 </script>
 

@@ -1,10 +1,9 @@
 ---
 import Icon from './Icon.astro';
 import { faqs } from '../data/content';
-import { site } from '../config/site';
+import { site, money, GUARANTEE_DAYS, SUPPORT_EMAIL, SUPPORT_RESPONSE } from '../config/site';
 
-const items = faqs(site.guaranteeDays, site.supportEmail);
-const mailHref = /^\[.+\]$/.test(site.supportEmail) ? undefined : `mailto:${site.supportEmail}`;
+const items = faqs({ guaranteeDays: GUARANTEE_DAYS, supportEmail: SUPPORT_EMAIL, supportResponse: SUPPORT_RESPONSE, extra: money(site.prices.extra), upgrade: money(site.prices.upgrade) });
 ---
 
 <section class="section faq" id="faq" aria-labelledby="faq-title">
@@ -16,7 +15,7 @@ const mailHref = /^\[.+\]$/.test(site.supportEmail) ? undefined : `mailto:${site
         <span class="support-icon"><Icon name="mail" /></span>
         <div>
           <p class="support-title">¿Otra duda?</p>
-          <p>Escríbenos a {mailHref ? <a href={mailHref}>{site.supportEmail}</a> : <strong>{site.supportEmail}</strong>}. Respondemos en español.</p>
+          <p>Escríbenos a <a href={`mailto:${SUPPORT_EMAIL}`}>{SUPPORT_EMAIL}</a>. Respondemos en español en hasta {SUPPORT_RESPONSE}.</p>
         </div>
       </div>
     </div>

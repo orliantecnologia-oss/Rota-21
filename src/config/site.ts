@@ -1,52 +1,47 @@
 /**
- * Configuração central da página.
- * Os valores vêm de variáveis de ambiente (arquivo .env ou painel do Vercel).
- * Enquanto algum ficar como [PLACEHOLDER], a página é publicada com noindex.
+ * Configuração central da página. Cada dado comercial vive em UMA constante,
+ * usada na página, nas páginas legais e no rodapé.
  */
-const env = import.meta.env;
-const pick = (value: string | undefined, placeholder: string) =>
-  value && value.trim() ? value.trim() : placeholder;
+
+/** Links públicos dos checkouts Cakto (upgrade e extras são order bumps dentro da Cakto). */
+export const CHECKOUT_ESENCIAL = 'https://pay.cakto.com.br/38tot6b_1526400';
+export const CHECKOUT_COMPLETA = 'https://pay.cakto.com.br/3dj9nxc_1526667';
+
+export const SUPPORT_EMAIL = 'suporteruta21@gmail.com';
+export const SUPPORT_RESPONSE = '48 horas hábiles';
+export const SELLER_LEGAL_NAME = 'Infoproductos Ltda.';
+export const EDITORIAL_NAME = 'Mateo Rivera';
+export const GUARANTEE_DAYS = 7;
+
+/** Pixel da Meta: só PageView e ViewContent na página. Purchase e InitiateCheckout ficam na Cakto. */
+export const META_PIXEL_ID = '1175075588266403';
+
+/** URL pública (canônica). Pode ser trocada pelo domínio próprio via PUBLIC_SITE_URL. */
+export const SITE_URL = (import.meta.env.PUBLIC_SITE_URL || 'https://ruta-21-dusky.vercel.app').replace(/\/$/, '');
 
 export const site = {
   name: 'Ruta 21',
   tagline: 'Tu primer mapa de la Biblia',
-  title: 'Ruta 21 — Tu primer mapa de la Biblia',
+  title: 'Ruta 21 — Tu primer mapa de la Biblia | Guía digital en PDF',
   description:
-    'Ruta 21: 21 sesiones guiadas en PDF para ubicar las grandes historias de la Biblia, entender su contexto y seguir leyendo con orden. Desde US$9,90.',
+    'Guía digital en PDF con 21 sesiones de 10–15 minutos para ubicar las grandes historias de la Biblia y leer con orden, en tu propia Biblia. Desde US$9,90, pago único.',
   lang: 'es',
   locale: 'es_419',
 
-  checkout: {
-    esencial: pick(env.PUBLIC_CHECKOUT_ESENCIAL, '[URL_CHECKOUT_ESENCIAL]'),
-    completa: pick(env.PUBLIC_CHECKOUT_COMPLETA, '[URL_CHECKOUT_COMPLETA]'),
-  },
-  supportEmail: pick(env.PUBLIC_SUPPORT_EMAIL, '[CORREO_DE_SOPORTE]'),
-  seller: pick(env.PUBLIC_SELLER_NAME, '[NOMBRE_DEL_VENDEDOR]'),
-  guaranteeDays: pick(env.PUBLIC_GUARANTEE_DAYS, '[DIAS_DE_GARANTIA]'),
-  legal: {
-    terms: pick(env.PUBLIC_URL_TERMS, '[URL_TERMINOS]'),
-    privacy: pick(env.PUBLIC_URL_PRIVACY, '[URL_PRIVACIDAD]'),
-    refund: pick(env.PUBLIC_URL_REFUND, '[URL_REEMBOLSO]'),
-  },
+  checkout: { esencial: CHECKOUT_ESENCIAL, completa: CHECKOUT_COMPLETA },
+  supportEmail: SUPPORT_EMAIL,
+  seller: SELLER_LEGAL_NAME,
+  guaranteeDays: GUARANTEE_DAYS,
+  legal: { terms: '/terminos', privacy: '/privacidad', refund: '/reembolso' },
 
-  prices: { esencial: 9.9, completa: 14.9, extra: 4.9 },
+  /** Upgrade Esencial → Completa é oferecido como order bump na Cakto. */
+  prices: { esencial: 9.9, completa: 14.9, extra: 4.9, upgrade: 5 },
   currency: 'USD',
 } as const;
 
-export const isPlaceholder = (value: string) => /^\[.+\]$/.test(value);
-
-/** Lista do que ainda falta configurar antes de anunciar. */
-export const missingConfig = [
-  site.checkout.esencial,
-  site.checkout.completa,
-  site.supportEmail,
-  site.seller,
-  site.guaranteeDays,
-  site.legal.terms,
-  site.legal.privacy,
-  site.legal.refund,
-].filter(isPlaceholder);
-
+/** Proteção: se algum valor voltar a ser placeholder, a página sai com noindex. */
+const looksPlaceholder = (v: string) => /\[.+\]/.test(v) || !v.trim();
+export const missingConfig = [CHECKOUT_ESENCIAL, CHECKOUT_COMPLETA, SUPPORT_EMAIL, SELLER_LEGAL_NAME, META_PIXEL_ID].filter(looksPlaceholder);
 export const isLaunchReady = missingConfig.length === 0;
 
 /** Formata 14.9 → "US$14,90" */

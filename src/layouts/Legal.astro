@@ -1,0 +1,43 @@
+---
+import Base from './Base.astro';
+import Footer from '../components/Footer.astro';
+import { site, SELLER_LEGAL_NAME } from '../config/site';
+
+interface Props { title: string; description: string; updated: string }
+const { title, description, updated } = Astro.props;
+---
+
+<Base title={`${title} | ${site.name}`} description={description}>
+  <header class="legal-header">
+    <div class="container bar">
+      <a class="brand" href="/"><span class="mark" aria-hidden="true">21</span>Ruta 21</a>
+      <a class="back" href="/#oferta">Ver planes</a>
+    </div>
+  </header>
+  <main id="main" class="legal-main">
+    <article class="container doc">
+      <p class="kicker">Información legal</p>
+      <h1>{title}</h1>
+      <p class="updated">Última actualización: {updated} · Vendedor: {SELLER_LEGAL_NAME}</p>
+      <slot />
+    </article>
+  </main>
+  <Footer />
+</Base>
+
+<style>
+  .legal-header { position: sticky; top: 0; z-index: 50; background: var(--forest-950); color: var(--parch-100); border-bottom: 1px solid rgb(255 246 226 / 0.08); }
+  .bar { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-block-size: var(--header-h); }
+  .brand { display: flex; align-items: center; gap: 0.7rem; min-block-size: 48px; text-decoration: none; font: 600 1.2rem/1 var(--font-serif); color: inherit; }
+  .mark { display: grid; place-items: center; inline-size: 2.1rem; block-size: 2.1rem; border-radius: 50%; border: 1.5px solid var(--gold-400); color: var(--gold-300); font: 700 0.8rem/1 var(--font-sans); }
+  .back { display: inline-flex; align-items: center; min-block-size: 48px; padding-inline: 1.1rem; border-radius: 99px; border: 1px solid rgb(255 246 226 / 0.25); color: var(--parch-100); text-decoration: none; font-weight: 600; font-size: 0.92rem; }
+  .back:hover { background: rgb(255 246 226 / 0.08); }
+  .legal-main { background: var(--parch-50); padding-block: clamp(2.5rem, 2rem + 3vw, 5rem); }
+  .doc { max-inline-size: 46rem; color: var(--forest-900); }
+  .doc h1 { font: 600 var(--step-4)/1.1 var(--font-serif); margin-top: 0.5rem; }
+  .updated { margin-top: 0.75rem; font-size: 0.88rem; color: #5b6e68; }
+  .doc :global(h2) { font: 600 var(--step-2)/1.2 var(--font-serif); margin-top: 2.25rem; }
+  .doc :global(p), .doc :global(li) { margin-top: 0.75rem; line-height: 1.7; color: #33493f; }
+  .doc :global(ul) { padding-inline-start: 1.25rem; list-style: disc; }
+  .doc :global(a) { color: var(--terra-600); font-weight: 600; }
+</style>

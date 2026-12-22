@@ -99,6 +99,8 @@
 
 /* ───────────────────────── Base ───────────────────────── */
 @layer base {
+  [id] { scroll-margin-top: calc(var(--header-h) + 12px); }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
   html {
     scroll-behavior: smooth;
     scroll-padding-top: calc(var(--header-h) + 12px);

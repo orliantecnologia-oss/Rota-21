@@ -14,28 +14,24 @@ npm run build     # gera a pasta dist/
 npm run preview   # serve a versão de produção localmente
 ```
 
-## Configurar antes de anunciar
+## Dados comerciais
 
-Todos os dados que mudam por vendedor ficam em **variáveis de ambiente** (veja `.env.example`):
+Tudo fica em constantes únicas em `src/config/site.ts`, usadas na página, no rodapé e nas páginas legais:
 
-| Variável | O que é |
+| Constante | Valor |
 |---|---|
-| `PUBLIC_SITE_URL` | Domínio final, ex.: `https://www.ruta21.com` |
-| `PUBLIC_CHECKOUT_ESENCIAL` | Link do checkout Cakto, oferta Esencial (US$9,90) |
-| `PUBLIC_CHECKOUT_COMPLETA` | Link do checkout Cakto, oferta Completa (US$14,90) |
-| `PUBLIC_SUPPORT_EMAIL` | E-mail de suporte |
-| `PUBLIC_SELLER_NAME` | Nome do vendedor |
-| `PUBLIC_GUARANTEE_DAYS` | Dias de garantia (o mesmo número configurado na Cakto) |
-| `PUBLIC_URL_TERMS` / `PUBLIC_URL_PRIVACY` / `PUBLIC_URL_REFUND` | Links das páginas legais |
+| `CHECKOUT_ESENCIAL` | https://pay.cakto.com.br/38tot6b_1526400 (US$9,90) |
+| `CHECKOUT_COMPLETA` | https://pay.cakto.com.br/3dj9nxc_1526667 (US$14,90) |
+| `SUPPORT_EMAIL` | suporteruta21@gmail.com (resposta em até 48 horas hábiles) |
+| `SELLER_LEGAL_NAME` | Infoproductos Ltda. |
+| `GUARANTEE_DAYS` | 7 |
+| `META_PIXEL_ID` | 1175075588266403 (só PageView e ViewContent; InitiateCheckout e Purchase ficam na Cakto) |
+| `SITE_URL` | https://ruta-21-dusky.vercel.app (troque com a variável `PUBLIC_SITE_URL` ao ter domínio próprio) |
 
-**Trava de segurança:** enquanto qualquer valor estiver faltando, a página é publicada com
-`noindex`, o `robots.txt` bloqueia buscadores, o build mostra um aviso no terminal e o botão
-de compra não leva a lugar nenhum (aparece "Vista previa: faltan los enlaces de checkout").
+Upgrade para Completa (US$5,00) e guias opcionais (US$4,90) são order bumps dentro da Cakto: a página não cobra extras.
+UTMs e `fbclid` da URL da página são repassados ao link da Cakto.
 
-- **Local:** copie `.env.example` para `.env` e preencha.
-- **Vercel:** Project → Settings → Environment Variables. Depois, faça um novo deploy.
-
-Preços e textos ficam em `src/config/site.ts` e `src/data/content.ts`.
+Páginas legais: `/terminos`, `/privacidad` e `/reembolso` (`src/pages/`).
 
 ## Publicar no GitHub + Vercel
 
@@ -54,12 +50,6 @@ Preços e textos ficam em `src/config/site.ts` e `src/data/content.ts`.
 4. Em Settings → Domains, conecte seu domínio.
 
 Cada `git push` na branch `main` publica uma nova versão automaticamente.
-
-## Pixel / rastreamento
-
-O botão de compra já chama `fbq('track', 'InitiateCheckout')` **se** o Pixel da Meta estiver
-instalado na página. Instale o Pixel somente com o ID real e teste os eventos antes de anunciar.
-UTMs da URL (`?utm_source=...`) são repassadas automaticamente para o link do checkout.
 
 ## Estrutura
 

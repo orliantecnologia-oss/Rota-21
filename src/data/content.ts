@@ -76,13 +76,13 @@ export const steps = [
   },
   {
     verb: 'Observa',
-    short: 'con 3 preguntas simples.',
-    text: 'Tres preguntas sencillas te ayudan a notar lo importante, sin necesidad de estudios previos.',
+    short: 'con 3 preguntas de observación.',
+    text: 'Tres preguntas de observación te ayudan a notar lo importante, sin necesidad de estudios previos.',
   },
   {
     verb: 'Responde',
-    short: 'por escrito, en minutos.',
-    text: 'Escribes una respuesta breve. En pocos minutos, la lectura deja de ser ajena y se vuelve tuya.',
+    short: 'la pregunta guía por escrito.',
+    text: 'Escribes una respuesta breve a la pregunta guía de la sesión. Así repasas lo que leíste con tus propias palabras.',
   },
 ];
 
@@ -90,7 +90,7 @@ export const includes = [
   { icon: 'book', title: '21 sesiones guiadas', text: 'Un PDF de 35 páginas, de Génesis a las primeras comunidades.' },
   { icon: 'map', title: 'Mapa de una página', text: 'Orígenes → reino → exilio y retorno → Jesús → primeras comunidades.' },
   { icon: 'track', title: 'Rastreador de 21 días', text: 'Marcas cada sesión y siempre sabes dónde vas.' },
-  { icon: 'cards', title: 'Tarjetas de memoria', text: 'Referencia y pregunta guía para repasar.' },
+  { icon: 'cards', title: 'Tarjetas de memoria', text: 'Con la referencia y la pregunta guía de cada sesión.' },
   { icon: 'print', title: 'Versión imprimible', text: 'Formato A4 y Carta, listo para imprimir.' },
   { icon: 'route', title: 'Tres rutas finales', text: 'Para seguir leyendo después del día 21.' },
 ];
@@ -107,27 +107,35 @@ export const extras: Extra[] = [
   { id: 'cuaderno', title: 'Cuaderno de oración y gratitud', text: '90 registros guiados.', cover: cuaderno, core: true },
   { id: 'salmos', title: 'Salmos para días difíciles', text: '21 lecturas breves y reflexivas.', cover: salmos, core: true },
   { id: 'evangelios', title: 'Ruta de los Evangelios', text: '12 semanas con orden y contexto.', cover: evangelios, core: true },
-  { id: 'familia', title: 'Preguntas en grupo o familia', text: 'Conversaciones sin presión.', cover: familia, core: false },
-  { id: 'ninos', title: 'Historias con niños', text: '12 encuentros para conversar.', cover: ninos, core: false },
+  { id: 'familia', title: 'Preguntas para leer en grupo o familia', text: 'Conversaciones sin presión.', cover: familia, core: false },
+  { id: 'ninos', title: 'Historias para conversar con niños', text: '12 encuentros para conversar.', cover: ninos, core: false },
 ];
 
-export const faqs = (guaranteeDays: string, supportEmail: string) => [
+export const faqs = (o: { guaranteeDays: number; supportEmail: string; supportResponse: string; extra: string; upgrade: string }) => [
+  { q: '¿Es un libro físico?', a: 'No. Ruta 21 es una guía digital en PDF. No se envía libro físico; las imágenes de esta página ilustran el contenido digital.' },
   { q: '¿Necesito una traducción específica de la Biblia?', a: 'No. Lees las referencias en la Biblia que ya tienes, en tu traducción.' },
   { q: '¿Es un curso en video?', a: 'No. Es un PDF guiado para leer a tu ritmo, 10–15 minutos por sesión.' },
   {
-    q: '¿Cómo lo recibo?',
-    a: 'Después de aprobarse el pago, recibes el acceso digital en el correo de compra y en el área de miembros. Si pagas en efectivo o por transferencia, el acceso se libera cuando el pago se confirma.',
+    q: '¿Cómo recibo el acceso?',
+    a: 'Después del pago aprobado por Cakto, recibes el acceso digital en el correo de compra y en el área de miembros. Si pagas en efectivo o por transferencia, el acceso se libera cuando el pago se confirma.',
   },
-  { q: '¿Puedo imprimirlo?', a: 'Sí. Incluye versión imprimible A4 / Carta, además del PDF para celular.' },
-  { q: '¿Puedo pagar en mi moneda?', a: 'Depende de tu país y de los métodos disponibles. Antes de confirmar verás moneda, métodos y total.' },
   {
-    q: '¿Los extras son obligatorios?',
-    a: 'No. La Completa incluye los tres extras centrales. Los demás cuestan US$4,90 cada uno y solo se añaden si tú los eliges.',
+    q: '¿Puedo pagar en mi moneda?',
+    a: 'El precio está en dólares estadounidenses. En el checkout de Cakto verás el total final en tu moneda local cuando esté disponible, junto con métodos de pago e impuestos aplicables antes de confirmar. No pagas nada hasta revisar ese total. Los métodos de pago varían según el país.',
   },
-  { q: '¿Necesito instalar una app?', a: 'No. Es un PDF digital para celular, tablet, computadora o impresión.' },
-  { q: '¿Qué pasa si pierdo un día?', a: 'Retomas donde ibas. La ruta está hecha para terminar, no para castigarte.' },
+  { q: '¿Puedo imprimirlo?', a: 'Sí. Incluye versión imprimible A4 / Carta, además del PDF para celular, tablet o computadora.' },
   {
-    q: '¿Y si necesito ayuda o un reembolso?',
-    a: `Escribe a ${supportEmail} con el correo de compra y el número de pedido. La garantía es de ${guaranteeDays} días, igual que en el checkout.`,
+    q: '¿Qué diferencia hay entre Esencial y Completa?',
+    a: `Esencial trae el PDF principal de Ruta 21 con el mapa, el rastreador, las tarjetas y la versión imprimible. Completa trae todo eso más Cuaderno de oración y gratitud, Salmos para días difíciles y Ruta de los Evangelios. Si eliges Esencial, en el checkout puedes pasar a Completa por ${o.upgrade}.`,
+  },
+  {
+    q: '¿Las guías opcionales son obligatorias?',
+    a: `No. "Preguntas para leer en grupo o familia" e "Historias para conversar con niños" cuestan ${o.extra} cada una y solo se agregan si las marcas en el checkout.`,
+  },
+  { q: '¿Necesito instalar una app?', a: 'No. Es un PDF que abres en el celular, tablet o computadora, o que puedes imprimir.' },
+  { q: '¿Qué pasa si pierdo un día?', a: 'Retomas donde ibas. La ruta está hecha para avanzar a tu ritmo, sin presión.' },
+  {
+    q: '¿Cómo pido ayuda o un reembolso?',
+    a: `Tienes ${o.guaranteeDays} días desde la compra para pedir el reembolso, según el proceso de Cakto. Escribe a ${o.supportEmail} con el correo de compra y el número de pedido; respondemos en español en un plazo de hasta ${o.supportResponse}.`,
   },
 ];

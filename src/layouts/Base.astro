@@ -3,10 +3,20 @@ import '@fontsource-variable/fraunces/full.css';
 import '@fontsource-variable/fraunces/full-italic.css';
 import '@fontsource-variable/inter';
 import '../styles/global.css';
-import { site, isLaunchReady, missingConfig } from '../config/site';
+import { site, isLaunchReady, missingConfig, META_PIXEL_ID, SITE_URL } from '../config/site';
 
-const canonical = new URL(Astro.url.pathname, Astro.site);
-const ogImage = new URL('/og-ruta-21.jpg', Astro.site);
+interface Props {
+  title?: string;
+  description?: string;
+  /** Nome do plano exibido para o evento ViewContent (só na página de vendas). */
+  viewContent?: string;
+  viewValue?: number;
+}
+const { title = site.title, description = site.description, viewContent, viewValue } = Astro.props;
+
+const canonical = new URL(Astro.url.pathname.replace(/\/$/, '') || '/', SITE_URL + '/');
+const ogImage = new URL('/og-ruta-21.jpg', SITE_URL + '/');
+const pixelConfig = JSON.stringify({ id: META_PIXEL_ID, content: viewContent ?? null, value: viewValue ?? null, currency: site.currency });
 
 if (!isLaunchReady) {
   console.warn(`\n[Ruta 21] Faltan ${missingConfig.length} datos de configuración (${missingConfig.join(', ')}). La página se publica con noindex.\n`);
@@ -31,8 +41,8 @@ const jsonLd = {
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
-    <title>{site.title}</title>
-    <meta name="description" content={site.description} />
+    <title>{title}</title>
+    <meta name="description" content={description} />
     {!isLaunchReady && <meta name="robots" content="noindex,nofollow" />}
     <link rel="canonical" href={canonical} />
     <meta name="theme-color" content="#0b2420" />
@@ -43,13 +53,34 @@ const jsonLd = {
     <meta property="og:type" content="website" />
     <meta property="og:locale" content={site.locale} />
     <meta property="og:site_name" content={site.name} />
-    <meta property="og:title" content={site.title} />
-    <meta property="og:description" content="21 sesiones breves para leer la Biblia con orden y calma." />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={ogImage} />
+    <meta property="og:image:alt" content="Ruta 21, guía digital en PDF para leer la Biblia con orden" />
     <meta name="twitter:card" content="summary_large_image" />
 
     <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+
+    {/* Meta Pixel: só PageView e ViewContent. InitiateCheckout e Purchase são medidos no checkout da Cakto. */}
+    <script is:inline define:vars={{ pixelConfig }}>
+      (function (cfg) {
+        cfg = JSON.parse(cfg);
+        if (window.__ruta21Pixel) return;
+        window.__ruta21Pixel = true;
+        !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+        n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+        n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+        t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+        document,'script','https://connect.facebook.net/en_US/fbevents.js');
+        fbq('init', cfg.id);
+        fbq('track', 'PageView');
+        if (cfg.content) {
+          fbq('track', 'ViewContent', { content_name: cfg.content, content_type: 'product', value: cfg.value, currency: cfg.currency });
+        }
+      })(pixelConfig);
+    </script>
+    <noscript><img height="1" width="1" style="display:none" alt="" src={`https://www.facebook.com/tr?id=${META_PIXEL_ID}&ev=PageView&noscript=1`} /></noscript>
   </head>
   <body>
     <a class="skip-link" href="#main">Saltar al contenido</a>

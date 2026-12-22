@@ -2,7 +2,7 @@
 import { Picture } from 'astro:assets';
 import Icon from './Icon.astro';
 import paisaje from '../assets/img/paisaje.webp';
-import { site, money } from '../config/site';
+import { site, money, CHECKOUT_COMPLETA, GUARANTEE_DAYS } from '../config/site';
 ---
 
 <section class="section final theme-sand" aria-labelledby="final-title">
@@ -13,8 +13,11 @@ import { site, money } from '../config/site';
         <p class="kicker">Siguiente paso</p>
         <h2 id="final-title">Hoy no necesitas leer toda la Biblia.</h2>
         <p class="lead">Solo necesitas saber dónde estás y cuál es el siguiente paso.</p>
-        <a class="btn btn-primary btn-lg" href="#oferta">Empezar mi Ruta 21 <Icon name="arrow" /></a>
-        <p class="meta">Desde {money(site.prices.esencial)} · Pago único · Garantía de {site.guaranteeDays} días</p>
+        <div class="final-actions">
+          <a class="btn btn-primary btn-lg" href={CHECKOUT_COMPLETA}>Comprar Completa — {money(site.prices.completa)} <Icon name="arrow" /></a>
+          <a class="btn btn-ghost btn-lg final-ghost" href="#oferta">Comparar planes</a>
+        </div>
+        <p class="meta">Guía digital en PDF · No se envía libro físico · Pago único · Garantía de {GUARANTEE_DAYS} días</p>
       </div>
     </div>
   </div>
@@ -59,4 +62,8 @@ import { site, money } from '../config/site';
   .btn { margin-top: 2.25rem; }
   .meta { margin-top: 1rem; font-size: var(--step--1); color: rgb(246 236 216 / 0.7); }
   @media (max-width: 520px) { .btn { inline-size: 100%; } }
+  .final-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem; }
+  .final-ghost { color: var(--parch-100); border-color: rgb(255 246 226 / 0.35); }
+  @media (max-width: 520px) { .final-actions .btn { inline-size: 100%; font-size: 1rem; padding-inline: 1rem; } }
+  @media (max-width: 420px) { .final-actions .btn :global(svg) { display: none; } }
 </style>
