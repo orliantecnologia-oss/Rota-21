@@ -25,7 +25,7 @@ const done = 9;
     <div class="section-head reveal">
       <p class="kicker">Por dentro</p>
       <h2 class="h-section" id="dentro-title">Veja o que você recebe <em>antes de comprar.</em></h2>
-      <p class="lead">Uma sessão por página, um mapa que mostra onde você está e um marcador que leva você até o fim. Nada de planos intermináveis.</p>
+      <p class="lead">21 sessões curtas em um PDF de 25 páginas, organizadas em 5 etapas da história. Nada de planos intermináveis.</p>
     </div>
 
     <div class="bento">
@@ -52,20 +52,20 @@ const done = 9;
           </div>
         </div>
         <figcaption>
-          <strong>Uma sessão, uma página.</strong> Mapa, leitura e perguntas em 10–15 minutos.
+          <strong>Uma sessão por vez.</strong> Referência, leitura e perguntas em 10–15 minutos.
         </figcaption>
       </figure>
 
-      <!-- Marcador interativo -->
+      <!-- Simulação de avanço (ilustrativa) -->
       <div class="tile card tile-tracker reveal" data-tracker>
         <div class="tile-head">
           <span class="tile-icon"><Icon name="track" /></span>
           <div>
-            <h3>Marcador de 21 dias</h3>
-            <p>O que você vê, você termina. <span class="hint">Toque em um dia para marcar.</span></p>
+            <h3>21 sessões, no seu ritmo</h3>
+            <p>Uma de cada vez, até o fim. <span class="hint">Toque para simular o seu avanço.</span></p>
           </div>
         </div>
-        <div class="dots" role="group" aria-label="Marcador de exemplo">
+        <div class="dots" role="group" aria-label="Simulação de avanço nas 21 sessões">
           {Array.from({ length: 21 }, (_, i) => (
             <button type="button" class="dot" aria-pressed={i < done ? 'true' : 'false'} aria-label={`Sessão ${i + 1}`}>
               <span class="num">{i + 1}</span>
@@ -79,13 +79,13 @@ const done = 9;
         </div>
       </div>
 
-      <!-- Mapa de uma página -->
+      <!-- A rota em 5 etapas -->
       <div class="tile card tile-map reveal">
         <div class="tile-head">
           <span class="tile-icon"><Icon name="map" /></span>
           <div>
-            <h3>Mapa de uma página</h3>
-            <p>A história inteira em um só olhar.</p>
+            <h3>A rota em 5 etapas</h3>
+            <p>Onde cada sessão se encaixa na história.</p>
           </div>
         </div>
         <ol class="eras" role="list">
@@ -110,7 +110,7 @@ const done = 9;
           </div>
         </div>
         <figcaption>
-          <strong>Leia onde estiver.</strong> PDF para celular, tablet ou computador — ou impresso em A4 / Carta.
+          <strong>Leia onde estiver.</strong> PDF para celular, tablet ou computador.
         </figcaption>
       </figure>
 

@@ -87,12 +87,12 @@ export const steps = [
 ];
 
 export const includes = [
-  { icon: 'book', title: '21 sessões guiadas', text: 'Um PDF de 35 páginas, de Gênesis às primeiras comunidades.' },
-  { icon: 'map', title: 'Mapa de uma página', text: 'Origens → reino → exílio e retorno → Jesus → primeiras comunidades.' },
-  { icon: 'track', title: 'Marcador de 21 dias', text: 'Você marca cada sessão e sempre sabe em que ponto está.' },
-  { icon: 'cards', title: 'Cartões de memória', text: 'Com a referência e a pergunta-guia de cada sessão.' },
-  { icon: 'print', title: 'Versão para imprimir', text: 'Formatos A4 e Carta, prontos para imprimir.' },
-  { icon: 'route', title: 'Três rotas finais', text: 'Para você continuar lendo depois do dia 21.' },
+  { icon: 'book', title: '21 sessões guiadas', text: 'Um PDF de 25 páginas, de Gênesis às primeiras comunidades.' },
+  { icon: 'clock', title: '10–15 minutos por sessão', text: 'Cabe na rotina: uma sessão curta por vez, no seu ritmo.' },
+  { icon: 'map', title: 'A rota em 5 etapas', text: 'Origens → reino → exílio e retorno → Jesus → primeiras comunidades.' },
+  { icon: 'bible', title: 'Na sua própria Bíblia', text: 'Cada sessão indica o trecho para ler, em qualquer tradução.' },
+  { icon: 'spark', title: 'Pergunta-guia em cada sessão', text: 'Você responde por escrito e fixa o que leu com as suas palavras.' },
+  { icon: 'device', title: 'Celular, tablet ou computador', text: 'Abra o PDF em qualquer tela, sem instalar aplicativo.' },
 ];
 
 export type Extra = {
@@ -123,16 +123,16 @@ export const faqs = (o: { guaranteeDays: number; supportEmail: string; supportRe
     q: 'Quais formas de pagamento posso usar?',
     a: 'Pix ou cartão de crédito, à vista, em reais (R$), no checkout seguro da Cakto. É um pagamento único, sem mensalidade. Não há boleto. A Cakto mostra o total final, com a taxa de serviço da plataforma, antes de você confirmar.',
   },
-  { q: 'Posso imprimir?', a: 'Sim. Vem com versão para imprimir em A4 / Carta, além do PDF para celular, tablet ou computador.' },
+  { q: 'Quantas páginas tem?', a: 'O guia principal tem 25 páginas, com 21 sessões de 10 a 15 minutos cada. Você lê no celular, tablet ou computador.' },
   {
     q: 'Qual é a diferença entre Essencial e Completa?',
-    a: `O Essencial traz o PDF principal da Rota 21 com o mapa, o marcador, os cartões e a versão para imprimir. A Completa traz tudo isso e mais o Caderno de oração e gratidão, Salmos para dias difíceis e Rota dos Evangelhos. Se escolher o Essencial, no checkout você ainda pode passar para a Completa por ${o.upgrade}.`,
+    a: `O Essencial traz o guia principal da Rota 21: um PDF de 25 páginas com 21 sessões guiadas. A Completa traz esse guia e mais o Caderno de oração e gratidão, Salmos para dias difíceis e Rota dos Evangelhos. Se escolher o Essencial, no checkout você ainda pode passar para a Completa por ${o.upgrade}.`,
   },
   {
     q: 'Os guias opcionais são obrigatórios?',
     a: `Não. "Perguntas para ler em grupo ou em família" e "Histórias para conversar com crianças" custam ${o.extra} cada e só entram no pedido se você marcar no checkout.`,
   },
-  { q: 'Preciso instalar algum aplicativo?', a: 'Não. É um PDF que você abre no celular, tablet ou computador — ou imprime.' },
+  { q: 'Preciso instalar algum aplicativo?', a: 'Não. É um PDF que você abre no celular, tablet ou computador, com o leitor de PDF que já tem.' },
   { q: 'E se eu perder um dia?', a: 'Você retoma de onde parou. A rota foi feita para avançar no seu ritmo, sem pressão.' },
   {
     q: 'Como peço ajuda ou reembolso?',
