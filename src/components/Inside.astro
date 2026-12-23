@@ -2,15 +2,9 @@
 import { Image } from 'astro:assets';
 import Icon from './Icon.astro';
 import paisaje from '../assets/img/paisagem.webp';
-import { covers, eras } from '../data/content';
+import { covers, steps } from '../data/content';
+const stepColors = ['#e0ad52', '#c9744a', '#4fb3a0', '#7fa6d9'];
 
-const eraRanges: Record<string, string> = {
-  origenes: '1–7',
-  reino: '8–11',
-  exilio: '12–14',
-  jesus: '15–20',
-  comunidad: '21',
-};
 const pageSteps = [
   ['Localize', 'onde você está na história'],
   ['Leia', 'uma leitura curta e clara'],
@@ -25,7 +19,7 @@ const done = 9;
     <div class="section-head reveal">
       <p class="kicker">Por dentro</p>
       <h2 class="h-section" id="dentro-title">Veja o que você recebe <em>antes de comprar.</em></h2>
-      <p class="lead">21 sessões curtas em um PDF de 25 páginas, organizadas em 5 etapas da história. Nada de planos intermináveis.</p>
+      <p class="lead">21 sessões curtas em um PDF de 25 páginas, todas com o mesmo método: localize, leia, observe e responda. Nada de planos intermináveis.</p>
     </div>
 
     <div class="bento">
@@ -79,21 +73,21 @@ const done = 9;
         </div>
       </div>
 
-      <!-- A rota em 5 etapas -->
+      <!-- O método em 4 passos -->
       <div class="tile card tile-map reveal">
         <div class="tile-head">
           <span class="tile-icon"><Icon name="map" /></span>
           <div>
-            <h3>A rota em 5 etapas</h3>
-            <p>Onde cada sessão se encaixa na história.</p>
+            <h3>Um método em 4 passos</h3>
+            <p>O mesmo roteiro em todas as 21 sessões.</p>
           </div>
         </div>
         <ol class="eras" role="list">
-          {eras.map((e) => (
-            <li style={`--c:${e.color}`}>
+          {steps.map((s, i) => (
+            <li style={`--c:${stepColors[i]}`}>
               <span class="era-dot" />
-              <span class="era-name">{e.name}</span>
-              <span class="era-range">{eraRanges[e.id]}</span>
+              <span class="era-name">{s.verb}</span>
+              <span class="era-range">Passo {i + 1}</span>
             </li>
           ))}
         </ol>

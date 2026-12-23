@@ -3,6 +3,7 @@ import salmos from '../assets/covers/salmos-dias-dificeis.webp';
 import evangelios from '../assets/covers/rota-evangelhos.webp';
 import familia from '../assets/covers/perguntas-familia.webp';
 import ninos from '../assets/covers/historias-criancas.webp';
+import memorize from '../assets/covers/memorize-versiculos.webp';
 import principal from '../assets/covers/rota21-principal.webp';
 
 export const covers = { principal, cuaderno, salmos, evangelios, familia, ninos };
@@ -89,7 +90,7 @@ export const steps = [
 export const includes = [
   { icon: 'book', title: '21 sessões guiadas', text: 'Um PDF de 25 páginas, de Gênesis às primeiras comunidades.' },
   { icon: 'clock', title: '10–15 minutos por sessão', text: 'Cabe na rotina: uma sessão curta por vez, no seu ritmo.' },
-  { icon: 'map', title: 'A rota em 5 etapas', text: 'Origens → reino → exílio e retorno → Jesus → primeiras comunidades.' },
+  { icon: 'map', title: 'Um método em 4 passos', text: 'Localize · Leia · Observe · Responda, em todas as sessões.' },
   { icon: 'bible', title: 'Na sua própria Bíblia', text: 'Cada sessão indica o trecho para ler, em qualquer tradução.' },
   { icon: 'spark', title: 'Pergunta-guia em cada sessão', text: 'Você responde por escrito e fixa o que leu com as suas palavras.' },
   { icon: 'device', title: 'Celular, tablet ou computador', text: 'Abra o PDF em qualquer tela, sem instalar aplicativo.' },
@@ -109,6 +110,7 @@ export const extras: Extra[] = [
   { id: 'evangelios', title: 'Rota dos Evangelhos', text: '12 semanas com ordem e contexto.', cover: evangelios, core: true },
   { id: 'familia', title: 'Perguntas para ler em grupo ou em família', text: 'Conversas sem pressão.', cover: familia, core: false },
   { id: 'ninos', title: 'Histórias para conversar com crianças', text: '12 encontros para conversar.', cover: ninos, core: false },
+  { id: 'memorize', title: 'Memorize Versículos', text: 'Para guardar a Palavra no coração.', cover: memorize, core: false },
 ];
 
 export const faqs = (o: { guaranteeDays: number; supportEmail: string; supportResponse: string; extra: string; upgrade: string }) => [
@@ -130,7 +132,7 @@ export const faqs = (o: { guaranteeDays: number; supportEmail: string; supportRe
   },
   {
     q: 'Os guias opcionais são obrigatórios?',
-    a: `Não. "Perguntas para ler em grupo ou em família" e "Histórias para conversar com crianças" custam ${o.extra} cada e só entram no pedido se você marcar no checkout.`,
+    a: `Não. "Perguntas para ler em grupo ou em família", "Histórias para conversar com crianças" e "Memorize Versículos" custam ${o.extra} cada e só entram no pedido se você marcar no checkout.`,
   },
   { q: 'Preciso instalar algum aplicativo?', a: 'Não. É um PDF que você abre no celular, tablet ou computador, com o leitor de PDF que já tem.' },
   { q: 'E se eu perder um dia?', a: 'Você retoma de onde parou. A rota foi feita para avançar no seu ritmo, sem pressão.' },

@@ -24,7 +24,7 @@ Tudo fica em constantes únicas em `src/config/site.ts`, usadas na página, no r
 | `CHECKOUT_COMPLETA` | https://pay.cakto.com.br/3eezi43_1531138 |
 | `PRICES` | Essencial R$ 19,90 · Completa R$ 27,90 · cada guia opcional R$ 9,90 · upgrade R$ 8,00 |
 | `PAYMENT_METHODS` | Pix ou cartão de crédito à vista (sem boleto) |
-| `SUPPORT_EMAIL` | suporteruta21@gmail.com (resposta em até 48 horas úteis) |
+| `SUPPORT_EMAIL` | rodrigotechpro@gmail.com (resposta em até 48 horas úteis) |
 | `GUARANTEE_DAYS` | 7 |
 | `META_PIXEL_ID` | 1175075588266403 (só PageView e ViewContent; InitiateCheckout e Purchase ficam na Cakto) |
 | `SITE_URL` | https://rota-21-mu.vercel.app (troque com a variável `PUBLIC_SITE_URL` ao ter domínio próprio) |

@@ -10,7 +10,7 @@
 export const CHECKOUT_ESENCIAL = 'https://pay.cakto.com.br/fjzy7cv_1531107';
 export const CHECKOUT_COMPLETA = 'https://pay.cakto.com.br/3eezi43_1531138';
 
-export const SUPPORT_EMAIL = 'suporteruta21@gmail.com';
+export const SUPPORT_EMAIL = 'rodrigotechpro@gmail.com';
 export const SUPPORT_RESPONSE = '48 horas úteis';
 export const GUARANTEE_DAYS = 7;
 /** Formas aceitas no checkout da Cakto (conferido: Pix e cartão em 1x; sem boleto). */

@@ -42,6 +42,9 @@ COVERS = [
          title=['PERGUNTAS', 'PARA LER', 'EM FAMÍLIA'], sub=['Conversas que unem'], band='Para grupo, casal e família', top=0.6),
     dict(art='6-historias-criancas', out='historias-criancas', pill='EXTRA · ROTA 21',
          title=['HISTÓRIAS', 'PARA', 'CONVERSAR'], sub=['com crianças'], band='12 encontros para descobrir juntos', top=0.7),
+    # Sem arte própria: usa o fundo verde com curvas douradas da imagem de compartilhamento.
+    dict(art='8-fundo-compartilhamento', out='memorize-versiculos', pill='EXTRA · ROTA 21',
+         title=['MEMORIZE', 'VERSÍCULOS'], sub=['para guardar', 'no coração'], band='Guia opcional em PDF', top=0.3),
 ]
 
 
