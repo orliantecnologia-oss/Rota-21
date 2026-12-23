@@ -1,26 +1,26 @@
 ---
 import Legal from '../layouts/Legal.astro';
-import { site, money, SELLER_LEGAL_NAME, SUPPORT_EMAIL, SUPPORT_RESPONSE, GUARANTEE_DAYS, EDITORIAL_NAME } from '../config/site';
+import { SELLER_LEGAL_NAME, SUPPORT_EMAIL, SUPPORT_RESPONSE, GUARANTEE_DAYS, EDITORIAL_NAME } from '../config/site';
 const mail = `mailto:${SUPPORT_EMAIL}`;
-const UPDATED = '22 de diciembre de 2026';
+const UPDATED = '22 de dezembro de 2026';
 ---
 
-<Legal title={`Reembolso y garantía de ${GUARANTEE_DAYS} días`} description={`Política de reembolso de Ruta 21: garantía de ${GUARANTEE_DAYS} días desde la compra.`} updated={UPDATED}>
-  <h2>Garantía de {GUARANTEE_DAYS} días</h2>
-  <p>Si Ruta 21 no es para ti, puedes cancelar la compra y pedir el reembolso dentro de los {GUARANTEE_DAYS} días desde la fecha de compra.</p>
+<Legal title={`Reembolso e garantia de ${GUARANTEE_DAYS} dias`} description={`Política de reembolso da Rota 21: garantia de ${GUARANTEE_DAYS} dias a partir da compra.`} updated={UPDATED}>
+  <h2>Garantia de {GUARANTEE_DAYS} dias</h2>
+  <p>{`Se a Rota 21 não for para você, pode desistir da compra e pedir o reembolso em até ${GUARANTEE_DAYS} dias a partir da data da compra, conforme o art. 49 do Código de Defesa do Consumidor.`}</p>
 
-  <h2>Cómo pedirlo</h2>
-  <p>Escribe a <a href={mail}>{SUPPORT_EMAIL}</a> con el correo usado en la compra y el número de pedido. El reembolso sigue el proceso de Cakto, la plataforma donde se hizo el pago.</p>
-  <p>Respondemos en español en un plazo de hasta {SUPPORT_RESPONSE}.</p>
+  <h2>Como pedir</h2>
+  <p>Escreva para <a href={mail}>{SUPPORT_EMAIL}</a> com o e-mail usado na compra e o número do pedido. O reembolso segue o processo da Cakto, a plataforma onde o pagamento foi feito.</p>
+  <p>Respondemos em português em até {SUPPORT_RESPONSE}.</p>
 
-  <h2>Cómo se devuelve el dinero</h2>
-  <p>El reembolso se procesa a través de Cakto, por el mismo medio de pago usado en la compra. El tiempo para verlo reflejado depende del medio de pago y de tu banco o emisor. Si el checkout convirtió el precio a tu moneda local, el valor devuelto puede variar por tipo de cambio o tasas de tu banco.</p>
+  <h2>Como o dinheiro volta</h2>
+  <p>O reembolso é processado pela Cakto, pelo mesmo meio de pagamento usado na compra. O prazo para o valor aparecer depende da forma de pagamento: no cartão de crédito, o estorno pode aparecer em uma das próximas faturas, conforme a operadora.</p>
 
-  <h2>Qué cubre</h2>
-  <p>La garantía cubre el plan comprado (Esencial o Completa) y las guías opcionales agregadas en el mismo pedido. Al recibir el reembolso, el acceso al material se cancela.</p>
+  <h2>O que a garantia cobre</h2>
+  <p>A garantia cobre o plano comprado (Essencial ou Completa) e os guias opcionais adicionados no mesmo pedido. Com o reembolso, o acesso ao material é cancelado.</p>
 
-  <h2>Producto digital</h2>
-  <p>Ruta 21 es una guía digital en PDF. No se envía libro físico, por eso no hay costos de envío ni devoluciones de paquetes.</p>
+  <h2>Produto digital</h2>
+  <p>A Rota 21 é um guia digital em PDF. Nenhum livro físico é enviado, por isso não há frete nem devolução de pacotes.</p>
 
-  <p>{`Vendedor legal: ${SELLER_LEGAL_NAME}.`} {EDITORIAL_NAME} es un proyecto editorial digital.</p>
+  <p>{`Vendedor legal: ${SELLER_LEGAL_NAME}. ${EDITORIAL_NAME} é um projeto editorial digital.`}</p>
 </Legal>

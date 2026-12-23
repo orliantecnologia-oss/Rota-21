@@ -5,22 +5,22 @@ import { covers, includes } from '../data/content';
 
 const [main, ...rest] = includes;
 const forYes = [
-  'Quieres empezar o retomar la lectura de la Biblia con contexto.',
-  'Prefieres algo breve y guiado, no un curso largo de teología.',
-  'Quieres avanzar a tu ritmo, sin presión ni culpa.',
+  'Você quer começar ou retomar a leitura da Bíblia entendendo o contexto.',
+  'Prefere algo curto e guiado, não um curso longo de teologia.',
+  'Quer avançar no seu ritmo, sem pressão e sem culpa.',
 ];
 const forNo = [
-  'Buscas un sustituto de la Biblia: Ruta 21 te acompaña a leerla.',
-  'Esperas milagros, cura, prosperidad o resultados espirituales garantizados.',
-  'Quieres un curso en video: esto es un PDF guiado.',
+  'Procura um substituto da Bíblia: a Rota 21 acompanha você na leitura dela.',
+  'Espera milagres, cura, prosperidade ou resultados espirituais garantidos.',
+  'Quer um curso em vídeo: isto é um PDF guiado.',
 ];
 ---
 
 <section class="section theme-sand" id="contenido" aria-labelledby="contenido-title">
   <div class="container">
     <div class="section-head reveal">
-      <p class="kicker">Contenido completo</p>
-      <h2 class="h-section" id="contenido-title">Todo lo que recibes, <em>sin letra pequeña.</em></h2>
+      <p class="kicker">Conteúdo completo</p>
+      <h2 class="h-section" id="contenido-title">Tudo o que você recebe, <em>sem letras miúdas.</em></h2>
     </div>
 
     <div class="bento">
@@ -31,7 +31,7 @@ const forNo = [
           <p>{main.text}</p>
         </div>
         <div class="feature-book">
-          <Book3D src={covers.principal} alt="Portada de Ruta 21, Tu primer mapa de la Biblia" width="min(100%, 240px)" rotate={-22} thickness={24} sizes="240px" widths={[240, 480]} />
+          <Book3D src={covers.principal} alt="Capa de Rota 21, Seu primeiro mapa da Bíblia" width="min(100%, 240px)" rotate={-22} thickness={24} sizes="240px" widths={[240, 480]} />
         </div>
       </article>
 
@@ -45,18 +45,18 @@ const forNo = [
 
       <article class="item item-accent reveal">
         <span class="item-icon"><Icon name="lock" /></span>
-        <h3>Tuyo para siempre</h3>
-        <p>Pago único, sin mensualidades. Lo descargas y lo usas cuando quieras.</p>
+        <h3>Seu para sempre</h3>
+        <p>Pagamento único, sem mensalidade. Você baixa e usa quando quiser.</p>
       </article>
     </div>
 
     <div class="audience">
       <article class="aud aud-yes reveal">
-        <h3><span class="badge"><Icon name="check" /></span>Es para ti si…</h3>
+        <h3><span class="badge"><Icon name="check" /></span>É para você se…</h3>
         <ul role="list">{forYes.map((t) => <li>{t}</li>)}</ul>
       </article>
       <article class="aud aud-no reveal">
-        <h3><span class="badge"><Icon name="x" /></span>No es para ti si…</h3>
+        <h3><span class="badge"><Icon name="x" /></span>Não é para você se…</h3>
         <ul role="list">{forNo.map((t) => <li>{t}</li>)}</ul>
       </article>
     </div>

@@ -9,20 +9,20 @@ const year = new Date().getFullYear();
       <span class="mark" aria-hidden="true">21</span>
       <div>
         <p class="name">{site.name}</p>
-        <p class="tag">{site.tagline} · Un proyecto editorial digital de {EDITORIAL_NAME}</p>
+        <p class="tag">{site.tagline} · Um projeto editorial digital de {EDITORIAL_NAME}</p>
       </div>
     </div>
     <p class="disclaimer">
-      Guía de lectura original en formato digital (PDF). Las referencias se leen en la traducción de cada lector. Las
-      imágenes ilustran el contenido digital; no se envía libro físico. El acceso se entrega después del pago aprobado.
+      Guia de leitura original em formato digital (PDF). As referências são lidas na tradução de cada leitor. As
+      imagens ilustram o conteúdo digital; nenhum livro físico é enviado. O acesso é liberado após a aprovação do pagamento.
     </p>
-    <nav aria-label="Legal" class="legal">
-      <a href="/terminos">Términos de uso y compra</a>
-      <a href="/privacidad">Política de privacidad</a>
-      <a href="/reembolso">Reembolso y garantía</a>
+    <nav aria-label="Informações legais" class="legal">
+      <a href={site.legal.terms}>Termos de uso e compra</a>
+      <a href={site.legal.privacy}>Política de privacidade</a>
+      <a href={site.legal.refund}>Reembolso e garantia</a>
     </nav>
     <p class="meta">
-      © {year} {site.name} · Vendedor: {SELLER_LEGAL_NAME} · Soporte en español: <a href={`mailto:${SUPPORT_EMAIL}`}>{SUPPORT_EMAIL}</a> (respuesta en hasta {SUPPORT_RESPONSE}) · Garantía de {GUARANTEE_DAYS} días
+      © {year} {site.name} · Vendedor: {SELLER_LEGAL_NAME} · Suporte em português: <a href={`mailto:${SUPPORT_EMAIL}`}>{SUPPORT_EMAIL}</a> (resposta em até {SUPPORT_RESPONSE}) · Garantia de {GUARANTEE_DAYS} dias
     </p>
   </div>
 </footer>

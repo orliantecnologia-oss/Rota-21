@@ -4,6 +4,10 @@
   "buildCommand": "astro build",
   "outputDirectory": "dist",
   "cleanUrls": true,
+  "redirects": [
+    { "source": "/terminos", "destination": "/termos", "permanent": true },
+    { "source": "/privacidad", "destination": "/privacidade", "permanent": true }
+  ],
   "headers": [
     {
       "source": "/_astro/(.*)",

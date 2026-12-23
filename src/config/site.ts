@@ -3,12 +3,16 @@
  * usada na página, nas páginas legais e no rodapé.
  */
 
-/** Links públicos dos checkouts Cakto (upgrade e extras são order bumps dentro da Cakto). */
-export const CHECKOUT_ESENCIAL = 'https://pay.cakto.com.br/38tot6b_1526400';
-export const CHECKOUT_COMPLETA = 'https://pay.cakto.com.br/3dj9nxc_1526667';
+/**
+ * PENDENTE: links dos checkouts Cakto da versão em português.
+ * Enquanto tiverem [colchetes], a página sai com noindex e o build avisa.
+ * (Upgrade e guias opcionais são order bumps dentro da Cakto.)
+ */
+export const CHECKOUT_ESENCIAL = '[CHECKOUT_ESSENCIAL]';
+export const CHECKOUT_COMPLETA = '[CHECKOUT_COMPLETA]';
 
 export const SUPPORT_EMAIL = 'suporteruta21@gmail.com';
-export const SUPPORT_RESPONSE = '48 horas hábiles';
+export const SUPPORT_RESPONSE = '48 horas úteis';
 export const SELLER_LEGAL_NAME = 'Infoproductos Ltda.';
 export const EDITORIAL_NAME = 'Mateo Rivera';
 export const GUARANTEE_DAYS = 7;
@@ -16,33 +20,53 @@ export const GUARANTEE_DAYS = 7;
 /** Pixel da Meta: só PageView e ViewContent na página. Purchase e InitiateCheckout ficam na Cakto. */
 export const META_PIXEL_ID = '1175075588266403';
 
+/**
+ * PENDENTE: preços em reais (R$), iguais aos configurados na Cakto.
+ * Ex.: { esencial: 27, completa: 47, extra: 17, upgrade: 20 }
+ * Enquanto forem null, a página mostra "R$ [PREÇO]" e sai com noindex.
+ */
+export const PRICES: { esencial: number | null; completa: number | null; extra: number | null; upgrade: number | null } = {
+  esencial: null,
+  completa: null,
+  extra: null,
+  upgrade: null,
+};
+
 /** URL pública (canônica). Pode ser trocada pelo domínio próprio via PUBLIC_SITE_URL. */
 export const SITE_URL = (import.meta.env.PUBLIC_SITE_URL || 'https://ruta-21-dusky.vercel.app').replace(/\/$/, '');
 
 export const site = {
-  name: 'Ruta 21',
-  tagline: 'Tu primer mapa de la Biblia',
-  title: 'Ruta 21 — Tu primer mapa de la Biblia | Guía digital en PDF',
+  name: 'Rota 21',
+  tagline: 'Seu primeiro mapa da Bíblia',
+  title: 'Rota 21 — Seu primeiro mapa da Bíblia | Guia digital em PDF',
   description:
-    'Guía digital en PDF con 21 sesiones de 10–15 minutos para ubicar las grandes historias de la Biblia y leer con orden, en tu propia Biblia. Desde US$9,90, pago único.',
-  lang: 'es',
-  locale: 'es_419',
+    'Guia digital em PDF com 21 sessões de 10–15 minutos para entender onde cada grande história da Bíblia se encaixa e ler com ordem, na sua própria Bíblia. Pagamento único.',
+  lang: 'pt-BR',
+  locale: 'pt_BR',
 
   checkout: { esencial: CHECKOUT_ESENCIAL, completa: CHECKOUT_COMPLETA },
   supportEmail: SUPPORT_EMAIL,
   seller: SELLER_LEGAL_NAME,
   guaranteeDays: GUARANTEE_DAYS,
-  legal: { terms: '/terminos', privacy: '/privacidad', refund: '/reembolso' },
+  legal: { terms: '/termos', privacy: '/privacidade', refund: '/reembolso' },
 
-  /** Upgrade Esencial → Completa é oferecido como order bump na Cakto. */
-  prices: { esencial: 9.9, completa: 14.9, extra: 4.9, upgrade: 5 },
-  currency: 'USD',
+  prices: PRICES,
+  currency: 'BRL',
 } as const;
 
-/** Proteção: se algum valor voltar a ser placeholder, a página sai com noindex. */
+/** Proteção: se algum valor for placeholder, a página sai com noindex. */
 const looksPlaceholder = (v: string) => /\[.+\]/.test(v) || !v.trim();
-export const missingConfig = [CHECKOUT_ESENCIAL, CHECKOUT_COMPLETA, SUPPORT_EMAIL, SELLER_LEGAL_NAME, META_PIXEL_ID].filter(looksPlaceholder);
+export const missingConfig = [
+  ...[CHECKOUT_ESENCIAL, CHECKOUT_COMPLETA, SUPPORT_EMAIL, SELLER_LEGAL_NAME, META_PIXEL_ID].filter(looksPlaceholder),
+  ...Object.entries(PRICES)
+    .filter(([, v]) => v == null)
+    .map(([k]) => `PRICES.${k}`),
+];
 export const isLaunchReady = missingConfig.length === 0;
 
-/** Formata 14.9 → "US$14,90" */
-export const money = (value: number) => `US$${value.toFixed(2).replace('.', ',')}`;
+/** Diferença de preço entre dois planos (null se algum preço estiver pendente). */
+export const diff = (a: number | null, b: number | null) => (a != null && b != null ? a - b : null);
+
+/** Formata 47 → "R$ 47,00" (com espaço inseparável). Preço pendente → "R$ [PREÇO]". */
+export const money = (value: number | null) =>
+  value == null ? 'R$\u00a0[PREÇO]' : `R$\u00a0${value.toFixed(2).replace('.', ',')}`;

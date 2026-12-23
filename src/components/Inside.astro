@@ -1,7 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import Icon from './Icon.astro';
-import paisaje from '../assets/img/paisaje.webp';
+import paisaje from '../assets/img/paisagem.webp';
 import { covers, eras } from '../data/content';
 
 const eraRanges: Record<string, string> = {
@@ -12,10 +12,10 @@ const eraRanges: Record<string, string> = {
   comunidad: '21',
 };
 const pageSteps = [
-  ['Ubica', 'dónde estás en la historia'],
-  ['Lee', 'una lectura breve y clara'],
-  ['Observa', 'una idea central'],
-  ['Responde', 'la pregunta guía'],
+  ['Localize', 'onde você está na história'],
+  ['Leia', 'uma leitura curta e clara'],
+  ['Observe', 'uma ideia central'],
+  ['Responda', 'a pergunta-guia'],
 ];
 const done = 9;
 ---
@@ -24,50 +24,50 @@ const done = 9;
   <div class="container">
     <div class="section-head reveal">
       <p class="kicker">Por dentro</p>
-      <h2 class="h-section" id="dentro-title">Mira lo que recibes, <em>sin imaginar.</em></h2>
-      <p class="lead">Una sesión por página, un mapa que te ubica y un rastreador que te lleva hasta el final. Nada de bibliotecas infinitas.</p>
+      <h2 class="h-section" id="dentro-title">Veja o que você recebe <em>antes de comprar.</em></h2>
+      <p class="lead">Uma sessão por página, um mapa que mostra onde você está e um marcador que leva você até o fim. Nada de planos intermináveis.</p>
     </div>
 
     <div class="bento">
-      <!-- Página de sesión -->
+      <!-- Página de sessão -->
       <figure class="tile tile-page reveal">
         <div class="paper-stack">
           <div class="paper">
             <div class="paper-hero">
               <Image src={paisaje} alt="" widths={[400, 557]} sizes="(max-width: 700px) 85vw, 480px" loading="lazy" />
-              <span class="paper-tag">Sesión 1</span>
+              <span class="paper-tag">Sessão 1</span>
             </div>
             <div class="paper-body">
-              <p class="p-kicker">Semana 1 · Los comienzos</p>
-              <p class="p-title">Un comienzo con dignidad</p>
-              <p class="p-ref"><Icon name="bible" /> Génesis 1–2 · en tu propia Biblia</p>
+              <p class="p-kicker">Semana 1 · Os começos</p>
+              <p class="p-title">Um começo com dignidade</p>
+              <p class="p-ref"><Icon name="bible" /> Gênesis 1–2 · na sua própria Bíblia</p>
               <ol class="p-steps" role="list">
                 {pageSteps.map(([v, t]) => <li><b>{v}</b><span>{t}</span></li>)}
               </ol>
               <div class="p-question">
-                <span>Pregunta guía</span>
-                “¿Qué me dice este comienzo sobre dignidad y cuidado?”
+                <span>Pergunta-guia</span>
+                “O que este começo me diz sobre dignidade e cuidado?”
               </div>
             </div>
           </div>
         </div>
         <figcaption>
-          <strong>Una sesión, una página.</strong> Mapa, lectura y preguntas, en 10–15 minutos.
+          <strong>Uma sessão, uma página.</strong> Mapa, leitura e perguntas em 10–15 minutos.
         </figcaption>
       </figure>
 
-      <!-- Rastreador interactivo -->
+      <!-- Marcador interativo -->
       <div class="tile card tile-tracker reveal" data-tracker>
         <div class="tile-head">
           <span class="tile-icon"><Icon name="track" /></span>
           <div>
-            <h3>Rastreador de 21 días</h3>
-            <p>Lo que se ve, se termina. <span class="hint">Toca un día para marcarlo.</span></p>
+            <h3>Marcador de 21 dias</h3>
+            <p>O que você vê, você termina. <span class="hint">Toque em um dia para marcar.</span></p>
           </div>
         </div>
-        <div class="dots" role="group" aria-label="Rastreador de ejemplo">
+        <div class="dots" role="group" aria-label="Marcador de exemplo">
           {Array.from({ length: 21 }, (_, i) => (
-            <button type="button" class="dot" aria-pressed={i < done ? 'true' : 'false'} aria-label={`Sesión ${i + 1}`}>
+            <button type="button" class="dot" aria-pressed={i < done ? 'true' : 'false'} aria-label={`Sessão ${i + 1}`}>
               <span class="num">{i + 1}</span>
               <Icon name="check" class="tick" />
             </button>
@@ -75,17 +75,17 @@ const done = 9;
         </div>
         <div class="meter" aria-live="polite">
           <div class="bar"><span data-bar style={`--p:${(done / 21) * 100}%`}></span></div>
-          <p><strong data-count>{done}</strong> de 21 sesiones</p>
+          <p><strong data-count>{done}</strong> de 21 sessões</p>
         </div>
       </div>
 
-      <!-- Mapa de una página -->
+      <!-- Mapa de uma página -->
       <div class="tile card tile-map reveal">
         <div class="tile-head">
           <span class="tile-icon"><Icon name="map" /></span>
           <div>
-            <h3>Mapa de una página</h3>
-            <p>Toda la historia de un vistazo.</p>
+            <h3>Mapa de uma página</h3>
+            <p>A história inteira em um só olhar.</p>
           </div>
         </div>
         <ol class="eras" role="list">
@@ -110,18 +110,18 @@ const done = 9;
           </div>
         </div>
         <figcaption>
-          <strong>Lee donde estés.</strong> PDF para celular, tablet o computadora, o impreso en A4 / Carta.
+          <strong>Leia onde estiver.</strong> PDF para celular, tablet ou computador — ou impresso em A4 / Carta.
         </figcaption>
       </figure>
 
-      <!-- Prueba -->
+      <!-- Teste -->
       <div class="tile tile-try reveal">
-        <p class="try-kicker"><Icon name="spark" /> Prueba el método ahora</p>
+        <p class="try-kicker"><Icon name="spark" /> Teste o método agora</p>
         <p class="try-text">
-          Abre tu Biblia en <strong>Génesis 1–2</strong>, lee con calma y responde:
+          Abra sua Bíblia em <strong>Gênesis 1–2</strong>, leia com calma e responda:
         </p>
-        <blockquote>“¿Qué me dice este comienzo sobre dignidad y cuidado?”</blockquote>
-        <p class="try-foot">Así empieza la sesión 1.</p>
+        <blockquote>“O que este começo me diz sobre dignidade e cuidado?”</blockquote>
+        <p class="try-foot">É assim que começa a sessão 1.</p>
       </div>
     </div>
   </div>
@@ -159,7 +159,7 @@ const done = 9;
   .tile-icon :global(svg) { inline-size: 1.25rem; block-size: 1.25rem; }
   .hint { color: var(--terra-600); font-weight: 600; }
 
-  /* Página de sesión */
+  /* Página de sessão */
   .tile-page {
     padding: clamp(1.5rem, 1rem + 2.5vw, 3rem);
     background:
@@ -221,7 +221,7 @@ const done = 9;
   .p-question { margin-top: 0.9rem; padding: 0.8rem 0.9rem; border-left: 3px solid var(--gold-500); background: #fff6e2; border-radius: 0 10px 10px 0; font: italic 500 0.92rem/1.4 var(--font-serif); }
   .p-question span { display: block; font: 700 0.66rem/1.4 var(--font-sans); letter-spacing: 0.12em; text-transform: uppercase; color: var(--gold-500); margin-bottom: 0.2rem; }
 
-  /* Rastreador */
+  /* Marcador */
   .dots { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 0.45rem; }
   .dot {
     position: relative;
@@ -287,9 +287,9 @@ const done = 9;
     rotate: 5deg;
   }
   .tablet :global(img), .phone :global(img) { inline-size: 100%; block-size: 100%; object-fit: cover; border-radius: 14px; }
-  .phone :global(img) { border-radius: 14px; }
+  .phone :global(img) { border-radius: 14px; object-fit: contain; background: var(--forest-950); }
 
-  /* Prueba */
+  /* Teste */
   .tile-try {
     padding: clamp(1.5rem, 1.1rem + 1.5vw, 2.25rem);
     background: linear-gradient(160deg, var(--terra-500), var(--terra-700));

@@ -2,35 +2,35 @@
 import Icon from './Icon.astro';
 
 const without = [
-  'Empiezas en Génesis con entusiasmo y a las pocas semanas te atascas.',
-  'Lees pasajes sueltos sin saber dónde encajan.',
-  'Pierdes el hilo, te sientes culpable y abandonas.',
+  'Você começa em Gênesis cheio de vontade e, poucas semanas depois, empaca.',
+  'Lê passagens soltas sem saber onde elas se encaixam.',
+  'Perde o fio, se sente culpado e desiste — de novo.',
 ];
 const withRuta = [
-  'Sabes exactamente qué leer en cada sesión.',
-  'Ubicas cada historia en el mapa antes de leerla.',
-  'Terminas en 21 sesiones y sabes cómo seguir.',
+  'Você sabe exatamente o que ler em cada sessão.',
+  'Localiza cada história no mapa antes de ler.',
+  'Conclui as 21 sessões com um caminho claro para seguir.',
 ];
 ---
 
 <section class="section problem" aria-labelledby="problema-title">
   <div class="container grid">
     <div class="head reveal">
-      <p class="kicker">El problema</p>
-      <h2 class="h-section" id="problema-title">No te falta interés. <em>Te falta un mapa.</em></h2>
+      <p class="kicker">O problema</p>
+      <h2 class="h-section" id="problema-title">Não falta vontade. <em>Falta um mapa.</em></h2>
       <p class="lead">
-        La Biblia no es un libro: es una biblioteca de historias escritas a lo largo de siglos. Sin un orden que te ubique,
-        cualquier plan de lectura se vuelve cuesta arriba.
+        A Bíblia não é um livro só: é uma biblioteca de histórias escritas ao longo de séculos. Sem uma ordem que mostre
+        onde você está, qualquer plano de leitura vira uma subida sem fim.
       </p>
     </div>
 
     <div class="compare reveal-stagger">
       <article class="col col-without">
-        <h3><span class="badge"><Icon name="x" /></span>Leer sin mapa</h3>
+        <h3><span class="badge"><Icon name="x" /></span>Ler sem mapa</h3>
         <ul role="list">{without.map((t) => <li>{t}</li>)}</ul>
       </article>
       <article class="col col-with">
-        <h3><span class="badge"><Icon name="check" /></span>Leer con Ruta 21</h3>
+        <h3><span class="badge"><Icon name="check" /></span>Ler com a Rota 21</h3>
         <ul role="list">{withRuta.map((t) => <li>{t}</li>)}</ul>
       </article>
     </div>

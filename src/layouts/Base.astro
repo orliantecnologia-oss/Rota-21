@@ -15,11 +15,15 @@ interface Props {
 const { title = site.title, description = site.description, viewContent, viewValue } = Astro.props;
 
 const canonical = new URL(Astro.url.pathname.replace(/\/$/, '') || '/', SITE_URL + '/');
-const ogImage = new URL('/og-ruta-21.jpg', SITE_URL + '/');
-const pixelConfig = JSON.stringify({ content_name: viewContent, content_type: 'product', value: viewValue, currency: site.currency });
+const ogImage = new URL('/og-rota-21.jpg', SITE_URL + '/');
+const pixelConfig = JSON.stringify({
+  content_name: viewContent,
+  content_type: 'product',
+  ...(typeof viewValue === 'number' ? { value: viewValue, currency: site.currency } : {}),
+});
 
 if (!isLaunchReady) {
-  console.warn(`\n[Ruta 21] Faltan ${missingConfig.length} datos de configuración (${missingConfig.join(', ')}). La página se publica con noindex.\n`);
+  console.warn(`\n[Rota 21] Faltam ${missingConfig.length} dados de configuração (${missingConfig.join(', ')}). A página sai com noindex.\n`);
 }
 
 const jsonLd = {
@@ -29,10 +33,14 @@ const jsonLd = {
   description: site.description,
   image: ogImage.href,
   brand: { '@type': 'Brand', name: site.name },
-  offers: [
-    { '@type': 'Offer', name: 'Ruta 21 Esencial', price: site.prices.esencial.toFixed(2), priceCurrency: site.currency, availability: 'https://schema.org/InStock' },
-    { '@type': 'Offer', name: 'Ruta 21 Completa', price: site.prices.completa.toFixed(2), priceCurrency: site.currency, availability: 'https://schema.org/InStock' },
-  ],
+  ...(site.prices.esencial != null && site.prices.completa != null
+    ? {
+        offers: [
+          { '@type': 'Offer', name: 'Rota 21 Essencial', price: site.prices.esencial.toFixed(2), priceCurrency: site.currency, availability: 'https://schema.org/InStock' },
+          { '@type': 'Offer', name: 'Rota 21 Completa', price: site.prices.completa.toFixed(2), priceCurrency: site.currency, availability: 'https://schema.org/InStock' },
+        ],
+      }
+    : {}),
 };
 ---
 
@@ -57,7 +65,9 @@ const jsonLd = {
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={ogImage} />
-    <meta property="og:image:alt" content="Ruta 21, guía digital en PDF para leer la Biblia con orden" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Rota 21, guia digital em PDF para ler a Bíblia com ordem" />
     <meta name="twitter:card" content="summary_large_image" />
 
     <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
@@ -78,7 +88,7 @@ fbq('track', 'ViewContent', ${pixelConfig});` : ''}`} />
     <noscript><img height="1" width="1" style="display:none" alt="" src={`https://www.facebook.com/tr?id=${META_PIXEL_ID}&ev=PageView&noscript=1`} /></noscript>
   </head>
   <body>
-    <a class="skip-link" href="#main">Saltar al contenido</a>
+    <a class="skip-link" href="#main">Pular para o conteúdo</a>
     <slot />
   </body>
 </html>

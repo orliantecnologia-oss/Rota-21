@@ -1,23 +1,23 @@
 ---
 import { Picture } from 'astro:assets';
 import Icon from './Icon.astro';
-import paisaje from '../assets/img/paisaje.webp';
+import paisaje from '../assets/img/paisagem.webp';
 import { site, money, CHECKOUT_COMPLETA, GUARANTEE_DAYS } from '../config/site';
 ---
 
 <section class="section final theme-sand" aria-labelledby="final-title">
   <div class="container">
     <div class="panel reveal">
-      <Picture src={paisaje} alt="" formats={['avif', 'webp']} fallbackFormat="webp" widths={[557]} sizes="100vw" loading="lazy" class="bg" />
+      <Picture src={paisaje} alt="" formats={['avif', 'webp']} fallbackFormat="webp" widths={[800, 1400]} sizes="100vw" loading="lazy" class="bg" />
       <div class="content">
-        <p class="kicker">Siguiente paso</p>
-        <h2 id="final-title">Hoy no necesitas leer toda la Biblia.</h2>
-        <p class="lead">Solo necesitas saber dónde estás y cuál es el siguiente paso.</p>
+        <p class="kicker">Próximo passo</p>
+        <h2 id="final-title">Você não precisa ler a Bíblia inteira hoje.</h2>
+        <p class="lead">Só precisa saber onde está e qual é o próximo passo. A Rota 21 mostra os dois.</p>
         <div class="final-actions">
           <a class="btn btn-primary btn-lg" href={CHECKOUT_COMPLETA} data-follow-plan><span data-follow-label>{`Comprar Completa — ${money(site.prices.completa)}`}</span> <Icon name="arrow" /></a>
-          <a class="btn btn-ghost btn-lg final-ghost" href="#oferta">Comparar planes</a>
+          <a class="btn btn-ghost btn-lg final-ghost" href="#oferta">Comparar planos</a>
         </div>
-        <p class="meta">Guía digital en PDF · No se envía libro físico · Pago único · Garantía de {GUARANTEE_DAYS} días</p>
+        <p class="meta">Guia digital em PDF · Não é livro físico · Pagamento único · Garantia de {GUARANTEE_DAYS} dias</p>
       </div>
     </div>
   </div>

@@ -1,0 +1,37 @@
+---
+import Legal from '../layouts/Legal.astro';
+import { site, money, SELLER_LEGAL_NAME, SUPPORT_EMAIL, SUPPORT_RESPONSE, GUARANTEE_DAYS, EDITORIAL_NAME } from '../config/site';
+const mail = `mailto:${SUPPORT_EMAIL}`;
+const UPDATED = '22 de dezembro de 2026';
+---
+
+<Legal title="Termos de uso e compra" description="Termos de uso e compra da Rota 21, guia digital em PDF." updated={UPDATED}>
+  <h2>1. O produto</h2>
+  <p>A Rota 21 é um guia de leitura 100% digital, em formato PDF. Nenhum livro físico ou outro produto físico é enviado. As imagens da página de vendas ilustram o conteúdo digital.</p>
+  <ul>
+    <li><b>{`Rota 21 Essencial (${money(site.prices.esencial)})`}</b>: PDF principal com 21 sessões guiadas, mapa de uma página, marcador de progresso, cartões e versão para imprimir em A4 / Carta.</li>
+    <li><b>{`Rota 21 Completa (${money(site.prices.completa)})`}</b>: tudo do Essencial e mais o Caderno de oração e gratidão, Salmos para dias difíceis e Rota dos Evangelhos.</li>
+    <li><b>{`Guias opcionais (${money(site.prices.extra)} cada)`}</b>: Perguntas para ler em grupo ou em família e Histórias para conversar com crianças, que podem ser adicionados no checkout.</li>
+  </ul>
+
+  <h2>2. Preço e pagamento</h2>
+  <p>Os preços são em reais (R$). O pagamento é processado no checkout da Cakto, que mostra o valor total e as formas de pagamento disponíveis antes de você confirmar. É um pagamento único, sem mensalidade.</p>
+
+  <h2>3. Acesso</h2>
+  <p>O acesso é enviado por e-mail e fica disponível na área de membros depois que a Cakto aprova o pagamento. No boleto, o acesso é liberado quando o pagamento é compensado.</p>
+
+  <h2>4. Uso permitido</h2>
+  <p>A compra dá a você uma licença de uso pessoal e intransferível. Você pode ler e imprimir o material para você ou para a sua família. Não é permitido revender, redistribuir, compartilhar publicamente ou usar o conteúdo para fins comerciais sem autorização por escrito.</p>
+
+  <h2>5. Natureza do conteúdo</h2>
+  <p>A Rota 21 é um guia de leitura e organização. Não promete resultados espirituais, cura, prosperidade ou qualquer resultado garantido. As referências bíblicas são lidas na tradução escolhida por cada leitor.</p>
+
+  <h2>6. Garantia e reembolso</h2>
+  <p>{`Você tem ${GUARANTEE_DAYS} dias a partir da compra para desistir e pedir o reembolso, conforme o art. 49 do Código de Defesa do Consumidor.`} Veja a <a href={site.legal.refund}>política de reembolso e garantia</a>.</p>
+
+  <h2>7. Quem vende</h2>
+  <p>{`${EDITORIAL_NAME} é o nome de um projeto editorial digital. O vendedor legal é ${SELLER_LEGAL_NAME}, registrado na Cakto como responsável pela venda.`}</p>
+
+  <h2>8. Suporte</h2>
+  <p>Suporte em português pelo e-mail <a href={mail}>{SUPPORT_EMAIL}</a>, com resposta em até {SUPPORT_RESPONSE}.</p>
+</Legal>

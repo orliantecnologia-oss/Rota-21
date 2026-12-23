@@ -5,10 +5,10 @@ import { covers } from '../data/content';
 import { site, money } from '../config/site';
 
 const trust = [
-  { icon: 'clock', text: '10–15 min por sesión' },
-  { icon: 'bible', text: 'Con tu propia Biblia' },
-  { icon: 'device', text: 'Celular o impreso' },
-  { icon: 'globe', text: 'En español' },
+  { icon: 'clock', text: '10–15 min por sessão' },
+  { icon: 'bible', text: 'Na sua própria Bíblia' },
+  { icon: 'device', text: 'No celular ou impresso' },
+  { icon: 'globe', text: 'Em português' },
 ] as const;
 ---
 
@@ -21,31 +21,31 @@ const trust = [
 
   <div class="container grid">
     <div class="copy">
-      <p class="eyebrow"><span class="pulse"></span>Guía digital en PDF · 21 sesiones guiadas</p>
-      <h1 id="hero-title">Lee la Biblia <em>sin perderte</em> en el camino.</h1>
+      <p class="eyebrow"><span class="pulse"></span>Guia digital em PDF · 21 sessões guiadas</p>
+      <h1 id="hero-title">Chega de se perder <em>na Bíblia.</em></h1>
       <p class="lead">
-        Ruta 21 es tu primer mapa: 21 sesiones breves para ubicar las grandes historias, entender su contexto y terminar
-        sabiendo cómo seguir leyendo por tu cuenta.
+        A Rota 21 é o mapa que faltava: 21 sessões de 10 a 15 minutos que mostram onde cada grande história se encaixa,
+        de Gênesis às primeiras comunidades, e terminam com um caminho claro para você continuar lendo sozinho.
       </p>
       <div class="actions">
-        <a class="btn btn-primary btn-lg" href="#oferta">Ver planes desde {money(site.prices.esencial)} <Icon name="arrow" /></a>
+        <a class="btn btn-primary btn-lg" href="#oferta">Ver planos a partir de {money(site.prices.esencial)} <Icon name="arrow" /></a>
         <a class="btn btn-ghost btn-lg ghost" href="#dentro">Ver por dentro</a>
       </div>
       <ul class="price-line" role="list">
-        <li>Desde <strong>{money(site.prices.esencial)}</strong></li>
-        <li>Pago único</li>
+        <li>A partir de <strong>{money(site.prices.esencial)}</strong></li>
+        <li>Pagamento único</li>
       </ul>
       <ul class="digital-note" role="list">
-        <li><Icon name="check" />Guía digital en PDF</li>
-        <li><Icon name="check" />Acceso después del pago aprobado</li>
-        <li><Icon name="check" />No se envía libro físico</li>
+        <li><Icon name="check" />Guia digital em PDF</li>
+        <li><Icon name="check" />Acesso após o pagamento aprovado</li>
+        <li><Icon name="check" />Não é livro físico</li>
       </ul>
       <ul class="trust" role="list">
         {trust.map((t) => <li><Icon name={t.icon} /><span>{t.text}</span></li>)}
       </ul>
     </div>
 
-    <div class="stage" aria-label="Portadas digitales de Ruta 21, Salmos para días difíciles y Ruta de los Evangelios" role="img">
+    <div class="stage" aria-label="Capas digitais de Rota 21, Salmos para dias difíceis e Rota dos Evangelhos" role="img">
       <div class="slot slot-left">
         <Book3D src={covers.salmos} alt="" width="100%" rotate={-32} thickness={18} sizes="200px" widths={[200, 400]} />
       </div>
@@ -66,20 +66,20 @@ const trust = [
       </div>
 
       <div class="chip chip-session">
-        <span class="chip-kicker">Hoy · Sesión 5</span>
-        <strong>Salir de la esclavitud</strong>
-        <span class="chip-ref">Éxodo 12–14</span>
+        <span class="chip-kicker">Hoje · Sessão 5</span>
+        <strong>Sair da escravidão</strong>
+        <span class="chip-ref">Êxodo 12–14</span>
       </div>
       <div class="chip chip-progress">
         <svg class="ring" viewBox="0 0 44 44" aria-hidden="true">
           <circle cx="22" cy="22" r="18" />
           <circle class="ring-val" cx="22" cy="22" r="18" pathLength="21" />
         </svg>
-        <span><strong>9 de 21</strong><span class="chip-ref">sesiones completas</span></span>
+        <span><strong>9 de 21</strong><span class="chip-ref">sessões concluídas</span></span>
       </div>
     </div>
   </div>
-  <p class="note">Ilustración del contenido digital. No se envía libro físico.</p>
+  <p class="note">Ilustração do conteúdo digital. Nenhum livro físico é enviado.</p>
 </section>
 
 <style>

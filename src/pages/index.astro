@@ -12,9 +12,10 @@ import Faq from '../components/Faq.astro';
 import FinalCta from '../components/FinalCta.astro';
 import Footer from '../components/Footer.astro';
 import StickyBar from '../components/StickyBar.astro';
+import { site } from '../config/site';
 ---
 
-<Base viewContent="Ruta 21 Completa" viewValue={14.9}>
+<Base viewContent="Rota 21 Completa" viewValue={site.prices.completa ?? undefined}>
   <Header />
   <main id="main">
     <Hero />

@@ -1,16 +1,16 @@
 ---
 import { Image } from 'astro:assets';
 import Icon from './Icon.astro';
-import paisaje from '../assets/img/paisaje.webp';
+import paisaje from '../assets/img/paisagem.webp';
 import { steps } from '../data/content';
 ---
 
 <section class="section method" id="metodo" aria-labelledby="metodo-title">
   <div class="container">
     <div class="section-head reveal">
-      <p class="kicker">Método simple</p>
-      <h2 class="h-section" id="metodo-title">Cuatro pasos. 10–15 minutos. <em>Sin presión.</em></h2>
-      <p class="lead">El mismo ritmo en cada sesión, para que leer se vuelva un hábito y no un esfuerzo.</p>
+      <p class="kicker">Método simples</p>
+      <h2 class="h-section" id="metodo-title">Quatro passos. 10–15 minutos. <em>Sem pressão.</em></h2>
+      <p class="lead">O mesmo ritmo em todas as sessões, para a leitura virar hábito — e não mais um esforço que você abandona.</p>
     </div>
 
     <div class="layout" data-method>
@@ -22,9 +22,9 @@ import { steps } from '../data/content';
               <Image src={paisaje} alt="" widths={[300, 557]} sizes="300px" loading="lazy" />
             </div>
             <div class="s-body">
-              <p class="s-kicker">Semana 1 · Sesión 5</p>
-              <p class="s-title">Salir de la esclavitud</p>
-              <p class="s-ref">Éxodo 12–14</p>
+              <p class="s-kicker">Semana 1 · Sessão 5</p>
+              <p class="s-title">Sair da escravidão</p>
+              <p class="s-ref">Êxodo 12–14</p>
               <ol class="s-steps" role="list">
                 {steps.map((s, i) => (
                   <li data-i={i} class:list={[{ 'is-active': i === 0 }]}>
@@ -51,7 +51,7 @@ import { steps } from '../data/content';
       </ol>
     </div>
 
-    <p class="note reveal"><Icon name="redo" /><span><strong>¿Un día no pudiste?</strong> Retomas donde ibas. Sin culpa y sin empezar de cero.</span></p>
+    <p class="note reveal"><Icon name="redo" /><span><strong>Perdeu um dia?</strong> Retome de onde parou. Sem culpa e sem recomeçar do zero.</span></p>
   </div>
 </section>
 

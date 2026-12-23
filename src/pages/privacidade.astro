@@ -1,0 +1,30 @@
+---
+import Legal from '../layouts/Legal.astro';
+import { SELLER_LEGAL_NAME, SUPPORT_EMAIL, SUPPORT_RESPONSE, EDITORIAL_NAME } from '../config/site';
+const mail = `mailto:${SUPPORT_EMAIL}`;
+const UPDATED = '22 de dezembro de 2026';
+---
+
+<Legal title="Política de privacidade" description="Como a Rota 21 trata os seus dados pessoais, de acordo com a LGPD." updated={UPDATED}>
+  <h2>1. Controlador</h2>
+  <p>{`O responsável pela venda e pelo tratamento dos dados é ${SELLER_LEGAL_NAME}. ${EDITORIAL_NAME} é o nome de um projeto editorial digital.`} Para qualquer assunto sobre os seus dados, escreva para <a href={mail}>{SUPPORT_EMAIL}</a>.</p>
+
+  <h2>2. Dados da compra</h2>
+  <p>Os dados que você informa ao comprar (nome, e-mail, CPF, telefone e dados de pagamento) são coletados e processados no checkout da Cakto, de acordo com as políticas da própria Cakto. Esta página não coleta nem armazena dados de cartão.</p>
+
+  <h2>3. Para que usamos os dados</h2>
+  <ul>
+    <li>Liberar o acesso ao produto digital e enviar informações sobre a sua compra.</li>
+    <li>Responder pedidos de suporte e de reembolso.</li>
+    <li>Cumprir obrigações legais e prevenir fraudes.</li>
+  </ul>
+
+  <h2>4. Medição e publicidade</h2>
+  <p>Esta página usa o pixel da Meta para medir visitas (PageView e ViewContent). O checkout da Cakto pode medir o início da compra e a compra. Essa medição segue o seu consentimento, as configurações do seu navegador e as políticas aplicáveis. Você pode limitá-la nas configurações de anúncios da sua conta da Meta ou bloqueando cookies de terceiros no navegador.</p>
+
+  <h2>5. Com quem os dados são compartilhados</h2>
+  <p>Somente com os fornecedores necessários para a venda funcionar: Cakto (pagamento e entrega), Meta (medição de anúncios) e o serviço de hospedagem do site. Não vendemos os seus dados.</p>
+
+  <h2>6. Seus direitos (LGPD)</h2>
+  <p>Pela Lei Geral de Proteção de Dados (Lei nº 13.709/2018), você pode pedir a confirmação do tratamento, o acesso, a correção, a portabilidade ou a eliminação dos seus dados, além de revogar consentimentos. Basta escrever para <a href={mail}>{SUPPORT_EMAIL}</a>. Respondemos em português em até {SUPPORT_RESPONSE}.</p>
+</Legal>

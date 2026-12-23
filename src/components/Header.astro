@@ -1,31 +1,31 @@
 ---
 const links = [
   { href: '#dentro', label: 'Por dentro' },
-  { href: '#ruta', label: 'La ruta' },
+  { href: '#ruta', label: 'A rota' },
   { href: '#metodo', label: 'Método' },
-  { href: '#faq', label: 'Preguntas' },
+  { href: '#faq', label: 'Perguntas' },
 ];
 ---
 
 <header class="site-header">
   <div class="container bar">
-    <a class="brand" href="#top" aria-label="Ruta 21, volver al inicio">
+    <a class="brand" href="#top" aria-label="Rota 21, voltar ao início">
       <span class="mark" aria-hidden="true">21</span>
-      <span class="word">Ruta 21</span>
+      <span class="word">Rota 21</span>
     </a>
-    <nav aria-label="Secciones">
+    <nav aria-label="Seções">
       <ul role="list">
         {links.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
       </ul>
     </nav>
-    <a class="btn btn-primary cta" href="#oferta">Empezar</a>
+    <a class="btn btn-primary cta" href="#oferta">Começar</a>
     <details class="menu">
-      <summary aria-label="Abrir menú de secciones">
+      <summary aria-label="Abrir menu de seções">
         <span class="burger" aria-hidden="true"><i></i><i></i><i></i></span>
       </summary>
       <ul role="list" class="menu-list">
         {links.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
-        <li><a href="#oferta">Planes y precios</a></li>
+        <li><a href="#oferta">Planos e preços</a></li>
       </ul>
     </details>
   </div>

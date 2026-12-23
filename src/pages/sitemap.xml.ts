@@ -3,8 +3,8 @@ import { SITE_URL } from '../config/site';
 
 const pages = [
   { path: '/', priority: '1.0' },
-  { path: '/terminos', priority: '0.3' },
-  { path: '/privacidad', priority: '0.3' },
+  { path: '/termos', priority: '0.3' },
+  { path: '/privacidade', priority: '0.3' },
   { path: '/reembolso', priority: '0.3' },
 ];
 

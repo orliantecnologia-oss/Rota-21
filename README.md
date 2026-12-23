@@ -20,18 +20,21 @@ Tudo fica em constantes únicas em `src/config/site.ts`, usadas na página, no r
 
 | Constante | Valor |
 |---|---|
-| `CHECKOUT_ESENCIAL` | https://pay.cakto.com.br/38tot6b_1526400 (US$9,90) |
-| `CHECKOUT_COMPLETA` | https://pay.cakto.com.br/3dj9nxc_1526667 (US$14,90) |
-| `SUPPORT_EMAIL` | suporteruta21@gmail.com (resposta em até 48 horas hábiles) |
+| `CHECKOUT_ESENCIAL` | **PENDENTE** — link da Cakto do plano Essencial (versão em português) |
+| `CHECKOUT_COMPLETA` | **PENDENTE** — link da Cakto do plano Completa (versão em português) |
+| `PRICES` | **PENDENTE** — preços em R$: `esencial`, `completa`, `extra` (cada guia opcional) e `upgrade` (Essencial → Completa) |
+| `SUPPORT_EMAIL` | suporteruta21@gmail.com (resposta em até 48 horas úteis) |
 | `SELLER_LEGAL_NAME` | Infoproductos Ltda. |
 | `GUARANTEE_DAYS` | 7 |
 | `META_PIXEL_ID` | 1175075588266403 (só PageView e ViewContent; InitiateCheckout e Purchase ficam na Cakto) |
 | `SITE_URL` | https://ruta-21-dusky.vercel.app (troque com a variável `PUBLIC_SITE_URL` ao ter domínio próprio) |
 
-Upgrade para Completa (US$5,00) e guias opcionais (US$4,90) são order bumps dentro da Cakto: a página não cobra extras.
+Enquanto houver item pendente, o build avisa ("Faltam N dados de configuração"), a página mostra "R$ [PREÇO]" e sai com `noindex`.
+
+Upgrade para Completa e guias opcionais são order bumps dentro da Cakto: a página não cobra extras.
 UTMs e `fbclid` da URL da página são repassados ao link da Cakto.
 
-Páginas legais: `/terminos`, `/privacidad` e `/reembolso` (`src/pages/`).
+Páginas legais: `/termos`, `/privacidade` e `/reembolso` (`src/pages/`). Os endereços antigos `/terminos` e `/privacidad` redirecionam (vercel.json).
 
 ## Publicar no GitHub + Vercel
 

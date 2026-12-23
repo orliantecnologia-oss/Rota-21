@@ -3,7 +3,7 @@
   "type": "module",
   "version": "1.0.0",
   "private": true,
-  "description": "Landing page de Ruta 21 — Tu primer mapa de la Biblia",
+  "description": "Landing page da Rota 21 — Seu primeiro mapa da Bíblia",
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",

@@ -2,7 +2,7 @@
 import { Image } from 'astro:assets';
 import Icon from './Icon.astro';
 import { covers, extras } from '../data/content';
-import { site, money, GUARANTEE_DAYS, CHECKOUT_COMPLETA, CHECKOUT_ESENCIAL } from '../config/site';
+import { site, money, diff, GUARANTEE_DAYS, CHECKOUT_COMPLETA, CHECKOUT_ESENCIAL } from '../config/site';
 
 const { esencial, completa, extra, upgrade } = site.prices;
 const coreExtras = extras.filter((e) => e.core);
@@ -13,18 +13,18 @@ const optionalExtras = extras.filter((e) => !e.core);
   <div class="topo" aria-hidden="true"></div>
   <div class="container">
     <div class="section-head is-center reveal">
-      <p class="kicker">Pago único · Sin mensualidades</p>
-      <h2 class="h-section" id="oferta-title">Elige cómo <em>empezar hoy.</em></h2>
-      <p class="lead">Guía digital en PDF. Recibes el acceso después del pago aprobado y la usas en el celular, la computadora o impresa. No se envía libro físico.</p>
+      <p class="kicker">Pagamento único · Sem mensalidade</p>
+      <h2 class="h-section" id="oferta-title">Escolha como <em>começar hoje.</em></h2>
+      <p class="lead">Guia digital em PDF. Você recebe o acesso após a aprovação do pagamento e usa no celular, no computador ou impresso. Nenhum livro físico é enviado.</p>
     </div>
 
     <div class="offer-root" data-offer>
       <fieldset class="plans">
-        <legend class="sr-only">Elige tu plan</legend>
+        <legend class="sr-only">Escolha seu plano</legend>
 
         <label class="plan plan-featured">
-          <input class="sr-only" type="radio" name="plan" value="completa" data-name="Ruta 21 Completa" data-price={completa} data-url={CHECKOUT_COMPLETA} checked />
-          <span class="ribbon">Recomendada</span>
+          <input class="sr-only" type="radio" name="plan" value="completa" data-name="Rota 21 Completa" data-price={completa} data-url={CHECKOUT_COMPLETA} checked />
+          <span class="ribbon">Recomendado</span>
           <span class="plan-visual" aria-hidden="true">
             <span class="fan">
               {[covers.cuaderno, covers.salmos, covers.evangelios].map((c, i) => (
@@ -36,40 +36,40 @@ const optionalExtras = extras.filter((e) => !e.core);
           <span class="plan-head">
             <span class="radio" aria-hidden="true"></span>
             <span class="plan-titles">
-              <span class="plan-name">Ruta 21 Completa</span>
-              <span class="plan-sub">La ruta + 3 guías centrales</span>
+              <span class="plan-name">Rota 21 Completa</span>
+              <span class="plan-sub">A rota + 3 guias complementares</span>
             </span>
           </span>
           <span class="plan-price">
             <strong>{money(completa)}</strong>
-            <span class="plan-note">{`Todo lo de Esencial + 3 guías por ${money(completa - esencial)} más.`}</span>
+            <span class="plan-note">{`Tudo do Essencial + 3 guias por ${money(diff(completa, esencial))} a mais.`}</span>
           </span>
           <ul class="plan-list" role="list">
-            <li><Icon name="check" /><span><b>Todo lo de Esencial</b></span></li>
+            <li><Icon name="check" /><span><b>Tudo do Essencial</b></span></li>
             {coreExtras.map((e) => <li><Icon name="check" /><span>{e.title}</span></li>)}
           </ul>
         </label>
 
         <label class="plan">
-          <input class="sr-only" type="radio" name="plan" value="esencial" data-name="Ruta 21 Esencial" data-price={esencial} data-url={CHECKOUT_ESENCIAL} />
+          <input class="sr-only" type="radio" name="plan" value="esencial" data-name="Rota 21 Essencial" data-price={esencial} data-url={CHECKOUT_ESENCIAL} />
           <span class="plan-visual plan-visual-single" aria-hidden="true">
             <Image src={covers.principal} alt="" widths={[160, 320]} sizes="130px" loading="lazy" class="single" />
           </span>
           <span class="plan-head">
             <span class="radio" aria-hidden="true"></span>
             <span class="plan-titles">
-              <span class="plan-name">Ruta 21 Esencial</span>
-              <span class="plan-sub">Solo la ruta principal</span>
+              <span class="plan-name">Rota 21 Essencial</span>
+              <span class="plan-sub">Só a rota principal</span>
             </span>
           </span>
           <span class="plan-price">
             <strong>{money(esencial)}</strong>
-            <span class="plan-note">En el checkout puedes pasar a Completa por {money(upgrade)}.</span>
+            <span class="plan-note">{`No checkout, você pode passar para a Completa por ${money(upgrade)}.`}</span>
           </span>
           <ul class="plan-list" role="list">
-            <li><Icon name="check" /><span>PDF principal: 21 sesiones guiadas</span></li>
-            <li><Icon name="check" /><span>Mapa de una página, rastreador y tarjetas</span></li>
-            <li><Icon name="check" /><span>Versión imprimible A4 / Carta</span></li>
+            <li><Icon name="check" /><span>PDF principal: 21 sessões guiadas</span></li>
+            <li><Icon name="check" /><span>Mapa de uma página, marcador e cartões</span></li>
+            <li><Icon name="check" /><span>Versão para imprimir A4 / Carta</span></li>
           </ul>
         </label>
       </fieldset>
@@ -77,60 +77,60 @@ const optionalExtras = extras.filter((e) => !e.core);
       <div class="checkout-grid">
         <div class="extras">
           <div class="extras-head">
-            <h3>Guías opcionales en el checkout</h3>
-            <p>Si quieres, puedes agregarlas al pagar, por {money(extra)} cada una. No son obligatorias.</p>
+            <h3>Guias opcionais no checkout</h3>
+            <p>{`Se quiser, você pode adicioná-los na hora de pagar, por ${money(extra)} cada. Não são obrigatórios.`}</p>
           </div>
           <ul class="bumps" role="list">
             {optionalExtras.map((x) => (
               <li>
                 <div class="bump">
-                  <Image src={x.cover} alt={`Portada de la guía ${x.title}`} widths={[120, 240]} sizes="64px" loading="lazy" class="bump-cover" />
+                  <Image src={x.cover} alt={`Capa do guia ${x.title}`} widths={[120, 240]} sizes="64px" loading="lazy" class="bump-cover" />
                   <span class="bump-body">
                     <span class="bump-title">{x.title}</span>
                     <span class="bump-text">{x.text}</span>
                     <span class="bump-price">{money(extra)}</span>
                   </span>
-                  <span class="bump-tag">En el checkout</span>
+                  <span class="bump-tag">No checkout</span>
                 </div>
               </li>
             ))}
           </ul>
           <p class="included">
             <Icon name="gift" />
-            <span>Cuaderno de oración y gratitud, Salmos para días difíciles y Ruta de los Evangelios ya vienen en la Completa; no se cobran de nuevo.</span>
+            <span>Caderno de oração e gratidão, Salmos para dias difíceis e Rota dos Evangelhos já vêm na Completa — não são cobrados de novo.</span>
           </p>
         </div>
 
         <aside class="summary-col">
           <div class="summary">
-            <h3>Tu pedido</h3>
+            <h3>Seu pedido</h3>
             <ul class="lines" role="list" aria-live="polite">
-              <li><span data-plan-name>Ruta 21 Completa</span><span data-plan-price>{money(completa)}</span></li>
+              <li><span data-plan-name>Rota 21 Completa</span><span data-plan-price>{money(completa)}</span></li>
             </ul>
             <div class="total">
-              <span>Plan elegido<small>Pago único</small></span>
+              <span>Plano escolhido<small>Pagamento único</small></span>
               <strong data-total>{money(completa)}</strong>
             </div>
             <a class="btn btn-primary btn-lg btn-block" href={CHECKOUT_COMPLETA} data-checkout>
-              <span data-cta-label>Comprar Completa — {money(completa)}</span>
+              <span data-cta-label>{`Comprar Completa — ${money(completa)}`}</span>
               <Icon name="arrow" />
             </a>
             <ul class="digital" role="list">
-              <li><Icon name="check" />Guía digital en PDF</li>
-              <li><Icon name="check" />Acceso después del pago aprobado</li>
-              <li><Icon name="check" />No se envía libro físico</li>
+              <li><Icon name="check" />Guia digital em PDF</li>
+              <li><Icon name="check" />Acesso após o pagamento aprovado</li>
+              <li><Icon name="check" />Não é livro físico</li>
             </ul>
             <p class="checkout-note">
-              En el checkout podrás agregar guías opcionales. El total final, moneda local, impuestos y métodos de pago se muestran antes de pagar.
+              No checkout você pode adicionar guias opcionais. O valor total e as formas de pagamento aparecem antes de você confirmar.
             </p>
-            <p class="secure"><Icon name="lock" /><span>Pago seguro procesado por Cakto</span></p>
+            <p class="secure"><Icon name="lock" /><span>Pagamento seguro processado pela Cakto</span></p>
           </div>
 
           <div class="guarantee">
             <Icon name="shield" />
             <div>
-              <h3>Garantía de {GUARANTEE_DAYS} días</h3>
-              <p>Si Ruta 21 no es para ti, puedes pedir el reembolso dentro de los {GUARANTEE_DAYS} días desde la compra. <a href="/reembolso">Ver política de reembolso</a>.</p>
+              <h3>Garantia de {GUARANTEE_DAYS} dias</h3>
+              <p>{`Teste com calma. Se a Rota 21 não for para você, peça o reembolso em até ${GUARANTEE_DAYS} dias após a compra e receba o valor de volta.`} <a href={site.legal.refund}>Ver política de reembolso</a>.</p>
             </div>
           </div>
         </aside>
@@ -140,7 +140,7 @@ const optionalExtras = extras.filter((e) => !e.core);
 </section>
 
 <script>
-  const fmt = (v: number) => `US$${v.toFixed(2).replace('.', ',')}`;
+  const fmt = (v: number) => (Number.isFinite(v) ? `R$\u00a0${v.toFixed(2).replace('.', ',')}` : 'R$\u00a0[PREÇO]');
 
   /** Repasa os parâmetros da página (UTMs, fbclid…) para o link da Cakto. */
   const withParams = (base: string) => {
@@ -164,12 +164,13 @@ const optionalExtras = extras.filter((e) => !e.core);
     const label = root.querySelector<HTMLElement>('[data-cta-label]')!;
 
     /* ViewContent da Completa já sai no carregamento (Base.astro); cada plano só é enviado uma vez. */
-    const viewed = new Set<string>(['Ruta 21 Completa']);
+    const viewed = new Set<string>(['Rota 21 Completa']);
 
     const update = () => {
       const plan = plans.find((p) => p.checked) ?? plans[0];
-      const value = fmt(Number(plan.dataset.price));
-      const text = `Comprar ${plan.dataset.name!.replace('Ruta 21 ', '')} — ${value}`;
+      const amount = plan.dataset.price ? Number(plan.dataset.price) : NaN;
+      const value = fmt(amount);
+      const text = `Comprar ${plan.dataset.name!.replace('Rota 21 ', '')} — ${value}`;
       const href = withParams(plan.dataset.url!);
       name.textContent = plan.dataset.name!;
       price.textContent = value;
@@ -191,7 +192,12 @@ const optionalExtras = extras.filter((e) => !e.core);
         const fbq = (window as any).fbq;
         if (typeof fbq === 'function' && !viewed.has(plan.dataset.name!)) {
           viewed.add(plan.dataset.name!);
-          fbq('track', 'ViewContent', { content_name: plan.dataset.name, content_type: 'product', value: Number(plan.dataset.price), currency: 'USD' });
+          const amount = Number(plan.dataset.price);
+          fbq('track', 'ViewContent', {
+            content_name: plan.dataset.name,
+            content_type: 'product',
+            ...(plan.dataset.price && Number.isFinite(amount) ? { value: amount, currency: 'BRL' } : {}),
+          });
         }
       })
     );
