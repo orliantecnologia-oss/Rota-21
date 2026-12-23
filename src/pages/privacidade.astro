@@ -1,13 +1,13 @@
 ---
 import Legal from '../layouts/Legal.astro';
-import { SELLER_LEGAL_NAME, SUPPORT_EMAIL, SUPPORT_RESPONSE, EDITORIAL_NAME } from '../config/site';
+import { SUPPORT_EMAIL, SUPPORT_RESPONSE } from '../config/site';
 const mail = `mailto:${SUPPORT_EMAIL}`;
 const UPDATED = '22 de dezembro de 2026';
 ---
 
 <Legal title="Política de privacidade" description="Como a Rota 21 trata os seus dados pessoais, de acordo com a LGPD." updated={UPDATED}>
   <h2>1. Controlador</h2>
-  <p>{`O responsável pela venda e pelo tratamento dos dados é ${SELLER_LEGAL_NAME}. ${EDITORIAL_NAME} é o nome de um projeto editorial digital.`} Para qualquer assunto sobre os seus dados, escreva para <a href={mail}>{SUPPORT_EMAIL}</a>.</p>
+  <p>A venda é feita pelo produtor da Rota 21 por meio da Cakto, plataforma que processa o pagamento e entrega o acesso. Para qualquer assunto sobre os seus dados, escreva para <a href={mail}>{SUPPORT_EMAIL}</a>.</p>
 
   <h2>2. Dados da compra</h2>
   <p>Os dados que você informa ao comprar (nome, e-mail, CPF, telefone e dados de pagamento) são coletados e processados no checkout da Cakto, de acordo com as políticas da própria Cakto. Esta página não coleta nem armazena dados de cartão.</p>

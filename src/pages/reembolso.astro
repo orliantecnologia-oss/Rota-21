@@ -1,6 +1,6 @@
 ---
 import Legal from '../layouts/Legal.astro';
-import { SELLER_LEGAL_NAME, SUPPORT_EMAIL, SUPPORT_RESPONSE, GUARANTEE_DAYS, EDITORIAL_NAME } from '../config/site';
+import { SUPPORT_EMAIL, SUPPORT_RESPONSE, GUARANTEE_DAYS } from '../config/site';
 const mail = `mailto:${SUPPORT_EMAIL}`;
 const UPDATED = '22 de dezembro de 2026';
 ---
@@ -14,7 +14,7 @@ const UPDATED = '22 de dezembro de 2026';
   <p>Respondemos em português em até {SUPPORT_RESPONSE}.</p>
 
   <h2>Como o dinheiro volta</h2>
-  <p>O reembolso é processado pela Cakto, pelo mesmo meio de pagamento usado na compra. O prazo para o valor aparecer depende da forma de pagamento: no cartão de crédito, o estorno pode aparecer em uma das próximas faturas, conforme a operadora.</p>
+  <p>O reembolso é processado pela Cakto, pelo mesmo meio de pagamento usado na compra. O prazo para o valor aparecer depende da forma de pagamento: no Pix, o valor volta para a conta usada no pagamento; no cartão de crédito, o estorno pode aparecer em uma das próximas faturas, conforme a operadora.</p>
 
   <h2>O que a garantia cobre</h2>
   <p>A garantia cobre o plano comprado (Essencial ou Completa) e os guias opcionais adicionados no mesmo pedido. Com o reembolso, o acesso ao material é cancelado.</p>
@@ -22,5 +22,5 @@ const UPDATED = '22 de dezembro de 2026';
   <h2>Produto digital</h2>
   <p>A Rota 21 é um guia digital em PDF. Nenhum livro físico é enviado, por isso não há frete nem devolução de pacotes.</p>
 
-  <p>{`Vendedor legal: ${SELLER_LEGAL_NAME}. ${EDITORIAL_NAME} é um projeto editorial digital.`}</p>
+  <p>A venda é feita pelo produtor da Rota 21 por meio da Cakto, plataforma que processa o pagamento e entrega o acesso.</p>
 </Legal>

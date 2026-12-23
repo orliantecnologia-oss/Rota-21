@@ -2,7 +2,7 @@
 import { Picture } from 'astro:assets';
 import Icon from './Icon.astro';
 import paisaje from '../assets/img/paisagem.webp';
-import { site, money, CHECKOUT_COMPLETA, GUARANTEE_DAYS } from '../config/site';
+import { site, money, CHECKOUT_COMPLETA, GUARANTEE_DAYS, PAYMENT_METHODS } from '../config/site';
 ---
 
 <section class="section final theme-sand" aria-labelledby="final-title">
@@ -17,7 +17,7 @@ import { site, money, CHECKOUT_COMPLETA, GUARANTEE_DAYS } from '../config/site';
           <a class="btn btn-primary btn-lg" href={CHECKOUT_COMPLETA} data-follow-plan><span data-follow-label>{`Comprar Completa — ${money(site.prices.completa)}`}</span> <Icon name="arrow" /></a>
           <a class="btn btn-ghost btn-lg final-ghost" href="#oferta">Comparar planos</a>
         </div>
-        <p class="meta">Guia digital em PDF · Não é livro físico · Pagamento único · Garantia de {GUARANTEE_DAYS} dias</p>
+        <p class="meta">{`${PAYMENT_METHODS} · Pagamento único · Acesso digital após a aprovação · Garantia de ${GUARANTEE_DAYS} dias · Não é livro físico`}</p>
       </div>
     </div>
   </div>

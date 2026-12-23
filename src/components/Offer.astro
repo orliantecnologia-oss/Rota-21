@@ -2,7 +2,7 @@
 import { Image } from 'astro:assets';
 import Icon from './Icon.astro';
 import { covers, extras } from '../data/content';
-import { site, money, diff, GUARANTEE_DAYS, CHECKOUT_COMPLETA, CHECKOUT_ESENCIAL } from '../config/site';
+import { site, money, diff, GUARANTEE_DAYS, PAYMENT_METHODS, CHECKOUT_COMPLETA, CHECKOUT_ESENCIAL } from '../config/site';
 
 const { esencial, completa, extra, upgrade } = site.prices;
 const coreExtras = extras.filter((e) => e.core);
@@ -116,12 +116,14 @@ const optionalExtras = extras.filter((e) => !e.core);
               <Icon name="arrow" />
             </a>
             <ul class="digital" role="list">
-              <li><Icon name="check" />Guia digital em PDF</li>
-              <li><Icon name="check" />Acesso após o pagamento aprovado</li>
-              <li><Icon name="check" />Não é livro físico</li>
+              <li><Icon name="check" />{PAYMENT_METHODS}</li>
+              <li><Icon name="check" />Pagamento único, sem mensalidade</li>
+              <li><Icon name="check" />Acesso digital após a aprovação</li>
+              <li><Icon name="check" />{`Garantia de ${GUARANTEE_DAYS} dias`}</li>
+              <li><Icon name="check" />Guia em PDF, não é livro físico</li>
             </ul>
             <p class="checkout-note">
-              No checkout você pode adicionar guias opcionais. O valor total e as formas de pagamento aparecem antes de você confirmar.
+              No checkout você pode adicionar guias opcionais. A Cakto mostra o total final, com a taxa de serviço da plataforma, antes de você confirmar.
             </p>
             <p class="secure"><Icon name="lock" /><span>Pagamento seguro processado pela Cakto</span></p>
           </div>
@@ -140,15 +142,31 @@ const optionalExtras = extras.filter((e) => !e.core);
 </section>
 
 <script>
-  const fmt = (v: number) => (Number.isFinite(v) ? `R$\u00a0${v.toFixed(2).replace('.', ',')}` : 'R$\u00a0[PREÇO]');
+  const fmt = (v: number) => `R$\u00a0${v.toFixed(2).replace('.', ',')}`;
 
-  /** Repasa os parâmetros da página (UTMs, fbclid…) para o link da Cakto. */
+  /**
+   * Repassa UTMs e fbclid da URL de entrada para os links da Cakto.
+   * Ficam guardados na sessão, então continuam valendo se a pessoa abrir /termos e voltar.
+   */
+  const TRACKED = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'fbclid'];
+  const STORE = 'rota21:params';
+  const tracked = (() => {
+    const fromUrl = new URLSearchParams(location.search);
+    const found: Record<string, string> = {};
+    TRACKED.forEach((k) => {
+      const v = fromUrl.get(k);
+      if (v) found[k] = v;
+    });
+    try {
+      if (Object.keys(found).length) sessionStorage.setItem(STORE, JSON.stringify(found));
+      else return JSON.parse(sessionStorage.getItem(STORE) || '{}') as Record<string, string>;
+    } catch {}
+    return found;
+  })();
   const withParams = (base: string) => {
-    const params = new URLSearchParams(location.search);
-    if (![...params.keys()].length) return base;
     try {
       const url = new URL(base);
-      params.forEach((v, k) => url.searchParams.set(k, v));
+      Object.entries(tracked).forEach(([k, v]) => url.searchParams.set(k, v));
       return url.toString();
     } catch {
       return base;
@@ -168,8 +186,7 @@ const optionalExtras = extras.filter((e) => !e.core);
 
     const update = () => {
       const plan = plans.find((p) => p.checked) ?? plans[0];
-      const amount = plan.dataset.price ? Number(plan.dataset.price) : NaN;
-      const value = fmt(amount);
+      const value = fmt(Number(plan.dataset.price));
       const text = `Comprar ${plan.dataset.name!.replace('Rota 21 ', '')} — ${value}`;
       const href = withParams(plan.dataset.url!);
       name.textContent = plan.dataset.name!;
@@ -192,11 +209,11 @@ const optionalExtras = extras.filter((e) => !e.core);
         const fbq = (window as any).fbq;
         if (typeof fbq === 'function' && !viewed.has(plan.dataset.name!)) {
           viewed.add(plan.dataset.name!);
-          const amount = Number(plan.dataset.price);
           fbq('track', 'ViewContent', {
             content_name: plan.dataset.name,
             content_type: 'product',
-            ...(plan.dataset.price && Number.isFinite(amount) ? { value: amount, currency: 'BRL' } : {}),
+            value: Number(plan.dataset.price),
+            currency: 'BRL',
           });
         }
       })

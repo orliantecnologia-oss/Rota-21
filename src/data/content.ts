@@ -117,11 +117,11 @@ export const faqs = (o: { guaranteeDays: number; supportEmail: string; supportRe
   { q: 'É um curso em vídeo?', a: 'Não. É um PDF guiado para ler no seu ritmo, com 10–15 minutos por sessão.' },
   {
     q: 'Como recebo o acesso?',
-    a: 'Assim que a Cakto aprova o pagamento, você recebe o acesso no e-mail usado na compra e na área de membros. No boleto, o acesso é liberado quando o pagamento é compensado.',
+    a: 'Assim que a Cakto aprova o pagamento, você recebe o acesso no e-mail usado na compra e na área de membros. No Pix, a aprovação costuma sair em poucos minutos.',
   },
   {
     q: 'Quais formas de pagamento posso usar?',
-    a: 'O pagamento é em reais (R$), no checkout seguro da Cakto. As formas disponíveis, como Pix e cartão de crédito, aparecem no checkout junto com o valor total, antes de você confirmar.',
+    a: 'Pix ou cartão de crédito, à vista, em reais (R$), no checkout seguro da Cakto. É um pagamento único, sem mensalidade. Não há boleto. A Cakto mostra o total final, com a taxa de serviço da plataforma, antes de você confirmar.',
   },
   { q: 'Posso imprimir?', a: 'Sim. Vem com versão para imprimir em A4 / Carta, além do PDF para celular, tablet ou computador.' },
   {

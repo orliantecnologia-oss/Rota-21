@@ -20,16 +20,20 @@ Tudo fica em constantes únicas em `src/config/site.ts`, usadas na página, no r
 
 | Constante | Valor |
 |---|---|
-| `CHECKOUT_ESENCIAL` | **PENDENTE** — link da Cakto do plano Essencial (versão em português) |
-| `CHECKOUT_COMPLETA` | **PENDENTE** — link da Cakto do plano Completa (versão em português) |
-| `PRICES` | **PENDENTE** — preços em R$: `esencial`, `completa`, `extra` (cada guia opcional) e `upgrade` (Essencial → Completa) |
+| `CHECKOUT_ESENCIAL` | https://pay.cakto.com.br/fjzy7cv_1531107 |
+| `CHECKOUT_COMPLETA` | https://pay.cakto.com.br/3eezi43_1531138 |
+| `PRICES` | Essencial R$ 19,90 · Completa R$ 27,90 · cada guia opcional R$ 9,90 · upgrade R$ 8,00 |
+| `PAYMENT_METHODS` | Pix ou cartão de crédito à vista (sem boleto) |
 | `SUPPORT_EMAIL` | suporteruta21@gmail.com (resposta em até 48 horas úteis) |
-| `SELLER_LEGAL_NAME` | Infoproductos Ltda. |
 | `GUARANTEE_DAYS` | 7 |
 | `META_PIXEL_ID` | 1175075588266403 (só PageView e ViewContent; InitiateCheckout e Purchase ficam na Cakto) |
-| `SITE_URL` | https://ruta-21-dusky.vercel.app (troque com a variável `PUBLIC_SITE_URL` ao ter domínio próprio) |
+| `SITE_URL` | https://rota-21-mu.vercel.app (troque com a variável `PUBLIC_SITE_URL` ao ter domínio próprio) |
 
-Enquanto houver item pendente, o build avisa ("Faltam N dados de configuração"), a página mostra "R$ [PREÇO]" e sai com `noindex`.
+Se algum checkout voltar a ter [colchetes] ou algum preço faltar, o build avisa ("Faltam N dados de configuração") e a página sai com `noindex`.
+
+Os links de compra recebem `utm_source`, `utm_medium`, `utm_campaign`, `utm_content`, `utm_term` e `fbclid` da URL de entrada (guardados na sessão do navegador).
+
+**Pendente:** nome legal e CNPJ do vendedor. As páginas legais dizem apenas que a venda é feita pelo produtor por meio da Cakto; preencha quando a identidade legal estiver definida.
 
 Upgrade para Completa e guias opcionais são order bumps dentro da Cakto: a página não cobra extras.
 UTMs e `fbclid` da URL da página são repassados ao link da Cakto.

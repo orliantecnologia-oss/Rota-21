@@ -4,36 +4,31 @@
  */
 
 /**
- * PENDENTE: links dos checkouts Cakto da versão em português.
- * Enquanto tiverem [colchetes], a página sai com noindex e o build avisa.
- * (Upgrade e guias opcionais são order bumps dentro da Cakto.)
+ * Checkouts Cakto. Upgrade (Essencial → Completa) e guias opcionais são order bumps dentro da Cakto.
+ * Se algum valor ficar entre [colchetes], a página sai com noindex e o build avisa.
  */
-export const CHECKOUT_ESENCIAL = '[CHECKOUT_ESSENCIAL]';
-export const CHECKOUT_COMPLETA = '[CHECKOUT_COMPLETA]';
+export const CHECKOUT_ESENCIAL = 'https://pay.cakto.com.br/fjzy7cv_1531107';
+export const CHECKOUT_COMPLETA = 'https://pay.cakto.com.br/3eezi43_1531138';
 
 export const SUPPORT_EMAIL = 'suporteruta21@gmail.com';
 export const SUPPORT_RESPONSE = '48 horas úteis';
-export const SELLER_LEGAL_NAME = 'Infoproductos Ltda.';
-export const EDITORIAL_NAME = 'Mateo Rivera';
 export const GUARANTEE_DAYS = 7;
+/** Formas aceitas no checkout da Cakto (conferido: Pix e cartão em 1x; sem boleto). */
+export const PAYMENT_METHODS = 'Pix ou cartão de crédito à vista';
 
 /** Pixel da Meta: só PageView e ViewContent na página. Purchase e InitiateCheckout ficam na Cakto. */
 export const META_PIXEL_ID = '1175075588266403';
 
-/**
- * PENDENTE: preços em reais (R$), iguais aos configurados na Cakto.
- * Ex.: { esencial: 27, completa: 47, extra: 17, upgrade: 20 }
- * Enquanto forem null, a página mostra "R$ [PREÇO]" e sai com noindex.
- */
-export const PRICES: { esencial: number | null; completa: number | null; extra: number | null; upgrade: number | null } = {
-  esencial: null,
-  completa: null,
-  extra: null,
-  upgrade: null,
+/** Preços em reais (R$), iguais aos configurados na Cakto. extra = cada guia opcional; upgrade = Essencial → Completa. */
+export const PRICES = {
+  esencial: 19.9,
+  completa: 27.9,
+  extra: 9.9,
+  upgrade: 8,
 };
 
 /** URL pública (canônica). Pode ser trocada pelo domínio próprio via PUBLIC_SITE_URL. */
-export const SITE_URL = (import.meta.env.PUBLIC_SITE_URL || 'https://ruta-21-dusky.vercel.app').replace(/\/$/, '');
+export const SITE_URL = (import.meta.env.PUBLIC_SITE_URL || 'https://rota-21-mu.vercel.app').replace(/\/$/, '');
 
 export const site = {
   name: 'Rota 21',
@@ -46,7 +41,7 @@ export const site = {
 
   checkout: { esencial: CHECKOUT_ESENCIAL, completa: CHECKOUT_COMPLETA },
   supportEmail: SUPPORT_EMAIL,
-  seller: SELLER_LEGAL_NAME,
+  payment: PAYMENT_METHODS,
   guaranteeDays: GUARANTEE_DAYS,
   legal: { terms: '/termos', privacy: '/privacidade', refund: '/reembolso' },
 
@@ -57,16 +52,15 @@ export const site = {
 /** Proteção: se algum valor for placeholder, a página sai com noindex. */
 const looksPlaceholder = (v: string) => /\[.+\]/.test(v) || !v.trim();
 export const missingConfig = [
-  ...[CHECKOUT_ESENCIAL, CHECKOUT_COMPLETA, SUPPORT_EMAIL, SELLER_LEGAL_NAME, META_PIXEL_ID].filter(looksPlaceholder),
+  ...[CHECKOUT_ESENCIAL, CHECKOUT_COMPLETA, SUPPORT_EMAIL, META_PIXEL_ID].filter(looksPlaceholder),
   ...Object.entries(PRICES)
-    .filter(([, v]) => v == null)
+    .filter(([, v]) => !(v > 0))
     .map(([k]) => `PRICES.${k}`),
 ];
 export const isLaunchReady = missingConfig.length === 0;
 
-/** Diferença de preço entre dois planos (null se algum preço estiver pendente). */
-export const diff = (a: number | null, b: number | null) => (a != null && b != null ? a - b : null);
+/** Diferença de preço entre dois planos, arredondada em centavos. */
+export const diff = (a: number, b: number) => Math.round((a - b) * 100) / 100;
 
-/** Formata 47 → "R$ 47,00" (com espaço inseparável). Preço pendente → "R$ [PREÇO]". */
-export const money = (value: number | null) =>
-  value == null ? 'R$\u00a0[PREÇO]' : `R$\u00a0${value.toFixed(2).replace('.', ',')}`;
+/** Formata 19.9 → "R$ 19,90" (com espaço inseparável). */
+export const money = (value: number) => `R$\u00a0${value.toFixed(2).replace('.', ',')}`;

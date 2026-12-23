@@ -1,6 +1,6 @@
 ---
 import Legal from '../layouts/Legal.astro';
-import { site, money, SELLER_LEGAL_NAME, SUPPORT_EMAIL, SUPPORT_RESPONSE, GUARANTEE_DAYS, EDITORIAL_NAME } from '../config/site';
+import { site, money, SUPPORT_EMAIL, SUPPORT_RESPONSE, GUARANTEE_DAYS } from '../config/site';
 const mail = `mailto:${SUPPORT_EMAIL}`;
 const UPDATED = '22 de dezembro de 2026';
 ---
@@ -12,13 +12,14 @@ const UPDATED = '22 de dezembro de 2026';
     <li><b>{`Rota 21 Essencial (${money(site.prices.esencial)})`}</b>: PDF principal com 21 sessões guiadas, mapa de uma página, marcador de progresso, cartões e versão para imprimir em A4 / Carta.</li>
     <li><b>{`Rota 21 Completa (${money(site.prices.completa)})`}</b>: tudo do Essencial e mais o Caderno de oração e gratidão, Salmos para dias difíceis e Rota dos Evangelhos.</li>
     <li><b>{`Guias opcionais (${money(site.prices.extra)} cada)`}</b>: Perguntas para ler em grupo ou em família e Histórias para conversar com crianças, que podem ser adicionados no checkout.</li>
+    <li><b>{`Upgrade para a Completa (${money(site.prices.upgrade)})`}</b>: quem escolhe o Essencial pode adicionar, no checkout, os três guias da Completa.</li>
   </ul>
 
   <h2>2. Preço e pagamento</h2>
-  <p>Os preços são em reais (R$). O pagamento é processado no checkout da Cakto, que mostra o valor total e as formas de pagamento disponíveis antes de você confirmar. É um pagamento único, sem mensalidade.</p>
+  <p>Os preços são em reais (R$). O pagamento é feito no checkout da Cakto, por Pix ou cartão de crédito, à vista. Não há boleto. É um pagamento único, sem mensalidade. A Cakto cobra uma taxa de serviço da plataforma, mostrada no resumo do pedido com o valor total antes de você confirmar.</p>
 
   <h2>3. Acesso</h2>
-  <p>O acesso é enviado por e-mail e fica disponível na área de membros depois que a Cakto aprova o pagamento. No boleto, o acesso é liberado quando o pagamento é compensado.</p>
+  <p>O acesso é enviado por e-mail e fica disponível na área de membros depois que a Cakto aprova o pagamento.</p>
 
   <h2>4. Uso permitido</h2>
   <p>A compra dá a você uma licença de uso pessoal e intransferível. Você pode ler e imprimir o material para você ou para a sua família. Não é permitido revender, redistribuir, compartilhar publicamente ou usar o conteúdo para fins comerciais sem autorização por escrito.</p>
@@ -30,7 +31,7 @@ const UPDATED = '22 de dezembro de 2026';
   <p>{`Você tem ${GUARANTEE_DAYS} dias a partir da compra para desistir e pedir o reembolso, conforme o art. 49 do Código de Defesa do Consumidor.`} Veja a <a href={site.legal.refund}>política de reembolso e garantia</a>.</p>
 
   <h2>7. Quem vende</h2>
-  <p>{`${EDITORIAL_NAME} é o nome de um projeto editorial digital. O vendedor legal é ${SELLER_LEGAL_NAME}, registrado na Cakto como responsável pela venda.`}</p>
+  <p>A venda é feita pelo produtor da Rota 21 por meio da Cakto, plataforma que processa o pagamento e entrega o acesso. Para qualquer dúvida sobre a compra, escreva para o suporte abaixo.</p>
 
   <h2>8. Suporte</h2>
   <p>Suporte em português pelo e-mail <a href={mail}>{SUPPORT_EMAIL}</a>, com resposta em até {SUPPORT_RESPONSE}.</p>

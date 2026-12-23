@@ -1,5 +1,5 @@
 ---
-import { site, SELLER_LEGAL_NAME, SUPPORT_EMAIL, SUPPORT_RESPONSE, GUARANTEE_DAYS, EDITORIAL_NAME } from '../config/site';
+import { site, SUPPORT_EMAIL, SUPPORT_RESPONSE, GUARANTEE_DAYS } from '../config/site';
 const year = new Date().getFullYear();
 ---
 
@@ -9,7 +9,7 @@ const year = new Date().getFullYear();
       <span class="mark" aria-hidden="true">21</span>
       <div>
         <p class="name">{site.name}</p>
-        <p class="tag">{site.tagline} · Um projeto editorial digital de {EDITORIAL_NAME}</p>
+        <p class="tag">{site.tagline} · Guia digital em PDF</p>
       </div>
     </div>
     <p class="disclaimer">
@@ -22,7 +22,7 @@ const year = new Date().getFullYear();
       <a href={site.legal.refund}>Reembolso e garantia</a>
     </nav>
     <p class="meta">
-      © {year} {site.name} · Vendedor: {SELLER_LEGAL_NAME} · Suporte em português: <a href={`mailto:${SUPPORT_EMAIL}`}>{SUPPORT_EMAIL}</a> (resposta em até {SUPPORT_RESPONSE}) · Garantia de {GUARANTEE_DAYS} dias
+      © {year} {site.name} · Pagamento processado pela Cakto · Suporte em português: <a href={`mailto:${SUPPORT_EMAIL}`}>{SUPPORT_EMAIL}</a> (resposta em até {SUPPORT_RESPONSE}) · Garantia de {GUARANTEE_DAYS} dias
     </p>
   </div>
 </footer>
